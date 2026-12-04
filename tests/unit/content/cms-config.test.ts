@@ -152,4 +152,9 @@ describe('Sveltia config.yml', () => {
     expect(images.length).toBeGreaterThanOrEqual(4);
     for (const f of images) expect({ name: f.name, choose_url: f.choose_url }).toEqual({ name: f.name, choose_url: false });
   });
+
+  test('stock photo providers are limited to those that download the file into the repo', () => {
+    // Picsum and Unsplash hotlink (insert a remote URL) in Sveltia 5.4; Pexels and Pixabay upload a copy.
+    expect(config.media_libraries?.stock_assets?.providers).toEqual(['pexels', 'pixabay']);
+  });
 });

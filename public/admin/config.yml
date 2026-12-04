@@ -19,6 +19,12 @@ slug:
 
 media_folder: src/assets/uploads
 
+# Darmowe zdjęcia: tylko serwisy, które zapisują kopię pliku w repo (Astro ją optymalizuje).
+# Picsum i Unsplash wstawiają link do obcego serwera, a takie zdjęcie przerywa build.
+media_libraries:
+  stock_assets:
+    providers: [pexels, pixabay]
+
 collections:
   - name: uslugi
     label: Usługi
