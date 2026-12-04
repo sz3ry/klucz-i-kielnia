@@ -33,9 +33,9 @@ Jeśli zmiana psuje stronę, na przykład brakuje wymaganego zdjęcia, budowanie
 | **Aktualizacje** | Brak rdzenia i wtyczek do aktualizowania. Zależności aktualizuje się raz na kilka miesięcy, w repozytorium, z testami. | Rdzeń, motyw i wtyczki wymagają aktualizacji co kilka tygodni. Aktualizacja wtyczki potrafi zepsuć stronę. |
 | **Wtyczki** | Nie ma. Formularz, SEO i mapa witryny są częścią kodu strony. | Zwykle 10–30 wtyczek, każda od innego autora, część płatna w abonamencie. |
 | **Hosting** | Darmowy plan Cloudflare wystarcza dla strony lokalnej firmy. Nie ma serwera, bazy danych ani PHP. | Hosting z PHP i MySQL, zwykle 150–600 zł rocznie, plus kopie zapasowe. |
-| **Bezpieczeństwo** | Nie ma panelu logowania na stronie ani bazy danych do zaatakowania. Logowanie przez GitHub, z weryfikacją dwuetapową. | WordPress jest najczęściej atakowanym systemem stron. Wymaga aktualizacji, silnych haseł i często wtyczki zabezpieczającej. |
-| **Szybkość** | Gotowe pliki HTML, zdjęcia skompresowane przy budowaniu. Strona ładuje się zwykle poniżej 1 sekundy. | Zależy od hostingu, motywu i wtyczek. Często wymaga wtyczki do cache. |
-| **Koszt utrzymania** | Domena (ok. 50–100 zł rocznie). Hosting i panel za 0 zł na darmowych planach. | Domena, hosting, płatne wtyczki i motyw, czas lub abonament na aktualizacje. |
+| **Bezpieczeństwo** | Publiczna strona to statyczne pliki, bez bazy danych i bez PHP. Panel `/admin` loguje przez GitHub, z weryfikacją dwuetapową. Powierzchnia ataku jest dużo mniejsza niż w WordPressie, ale nie zerowa. | WordPress jest najczęściej atakowanym systemem stron. Wymaga aktualizacji, silnych haseł i często wtyczki zabezpieczającej. |
+| **Szybkość** | Gotowe pliki HTML, zdjęcia skompresowane przy budowaniu. Strona ładuje się zwykle w ułamku sekundy na dobrym łączu. | Zależy od hostingu, motywu i wtyczek. Często wymaga wtyczki do cache. |
+| **Koszt utrzymania** | Domena (ok. 50–100 zł rocznie). Hosting i panel za 0 zł na darmowych planach, w ich limitach, które dostawcy mogą zmienić. Ktoś nadal musi dbać o repozytorium i aktualizacje zależności, czyli czas albo opłata dla programisty. | Domena, hosting, płatne wtyczki i motyw, czas lub abonament na aktualizacje. |
 | **Historia zmian** | Każda zmiana zapisana z datą i autorem. Można przywrócić dowolną wcześniejszą wersję. | Rewizje wpisów są, ale zmiany ustawień i wtyczek nie mają historii. |
 
 ## Czego ten model nie daje

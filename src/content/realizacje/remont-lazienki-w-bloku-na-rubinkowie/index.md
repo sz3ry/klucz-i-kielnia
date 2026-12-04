@@ -4,7 +4,7 @@ data: 2026-10-16
 miejscowosc: Toruń, Rubinkowo
 usluga: lazienki-pod-klucz
 czasTrwaniaDni: 12
-budzetOrientacyjny: ok. 31 000 zł z materiałami
+budzetOrientacyjny: ok. 37 000 zł z materiałami
 zdjecieGlowne: glowne.jpg
 galeria:
   - zdjecie: przed.jpg
@@ -15,7 +15,7 @@ galeria:
     podpis: Narożnik prysznica. Fuga 2 mm, deszczownica w czarnym macie.
 wyrozniona: true
 seo:
-  title: Remont łazienki 4,2 m² w bloku na Rubinkowie — 12 dni, 31 000 zł
+  title: Remont łazienki 4,2 m² w bloku na Rubinkowie — 12 dni, 37 000 zł
   description: Wanna zamieniona na prysznic walk-in, WC podwieszane, płytki 60×120. Łazienka 4,2 m² w bloku z wielkiej płyty, gotowa w 12 dni roboczych.
 ---
 
@@ -36,4 +36,4 @@ Po skuciu płytek okazało się, że podłoga ma 2,5 cm spadku w stronę drzwi. 
 
 ## Liczby
 
-12 dni roboczych od skucia do sprzątania. 1,8 t gruzu. Robocizna 21 400 zł, materiały 9 600 zł, kupione w hurtowni na Szosie Lubickiej z rabatem przeniesionym na klientkę.
+12 dni roboczych od skucia do sprzątania. 1,8 t gruzu. Robocizna 21 400 zł, materiały 15 600 zł, kupione w hurtowni na Szosie Lubickiej z rabatem przeniesionym na klientkę.

@@ -16,7 +16,7 @@ galeria:
 wyrozniona: true
 seo:
   title: Pompa ciepła 10 kW w domu z 1996 roku w Lubiczu — 6 dni montażu
-  description: Kocioł węglowy zamieniony na pompę ciepła powietrze–woda w domu 140 m² w Lubiczu. Dobór z obliczeń, bez wymiany grzejników. 6 dni roboczych.
+  description: Kocioł węglowy zamieniony na pompę ciepła powietrze–woda w domu 140 m² w Lubiczu. Dobór z obliczeń, wymiana tylko 2 z 11 grzejników. 6 dni roboczych.
 ---
 
 Dom 140 m² z 1996 roku w Lubiczu Górnym, ściany z pustaka ocieplone 10 cm styropianu w 2014 roku, okna z 2010 roku. Właściciele palili węglem, około 5 ton na sezon, i mieli dość noszenia wiader do piwnicy.

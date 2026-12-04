@@ -1,7 +1,7 @@
 ---
 title: Elektryka
 lead: Wymiana instalacji aluminiowej na miedzianą, nowe rozdzielnice, obwody pod płytę indukcyjną i pompę ciepła. Pomiary z protokołem przy każdym odbiorze.
-cenaOd: 300
+cenaOd: 220
 kolejnosc: 30
 zdjecie: ../../assets/uslugi/elektryka.jpg
 seo:
@@ -9,7 +9,7 @@ seo:
   description: Wymiana instalacji aluminiowej w mieszkaniu 50 m² w 6–9 dni roboczych. Nowa rozdzielnica z RCD, pomiary z protokołem. Od 220 zł za m² mieszkania.
 ---
 
-W blokach z lat 70. i 80. i w kamienicach sprzed wojny wciąż działają instalacje aluminiowe na dwóch, trzech obwodach. Nie były projektowane pod piekarnik, płytę indukcyjną, czajnik i pralkę naraz. Wymieniamy je na miedź z osobnymi obwodami.
+W blokach z lat 60.–80. i w kamienicach, w których instalację wymieniano w latach 60. i 70., wciąż działają przewody aluminiowe na dwóch, trzech obwodach. Nie były projektowane pod piekarnik, płytę indukcyjną, czajnik i pralkę naraz. Wymieniamy je na miedź z osobnymi obwodami.
 
 ## Co robimy
 

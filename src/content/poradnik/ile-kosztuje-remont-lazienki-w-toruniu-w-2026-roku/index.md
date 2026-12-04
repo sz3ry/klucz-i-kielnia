@@ -38,8 +38,8 @@ Na łazienkę 4–5 m² materiały średniej klasy kosztują zwykle 15 000–22 
 
 ## Trzy przykłady z Torunia
 
-- **Rubinkowo, 4,2 m², 2026 rok:** wanna zamieniona na walk-in, płytki 60×120 cm. Całość 31 000 zł z materiałami, 12 dni roboczych.
-- **Ciechocinek, 3,8 m², łazienka bez barier dla seniorki:** prysznic bez progu, uchwyty, drzwi 90 cm. 27 000 zł, 10 dni.
+- **Rubinkowo, 4,2 m², 2026 rok:** wanna zamieniona na walk-in, płytki 60×120 cm. Całość 37 000 zł z materiałami, 12 dni roboczych.
+- **Ciechocinek, 3,8 m², łazienka bez barier dla seniorki:** prysznic bez progu, uchwyty, drzwi 90 cm. 36 000 zł z materiałami, 10 dni.
 - **Obrowo, dom z lat 90., dwie łazienki 6 i 3 m²:** 74 000 zł za obie, 26 dni roboczych.
 
 ## Jak nie przepłacić

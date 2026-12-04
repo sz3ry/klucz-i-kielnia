@@ -6,7 +6,7 @@ seo:
   description: Rodzinna firma z Torunia. Łazienki pod klucz w 10–14 dni, instalacje wodne i elektryczne, pompy ciepła. Cena i termin w umowie.
 ---
 
-Klucz i Kielnię prowadzą od 2009 roku Marek i Ewa Wiśniewscy. Mamy 8-osobową ekipę na etacie: hydraulików, elektryków i glazurników. Nie bierzemy podwykonawców z ogłoszenia.
+Klucz i Kielnię prowadzą od 2009 roku Marek i Ewa Wiśniewscy. Cała ekipa to 8 osób zatrudnionych u nas: hydraulicy, elektrycy, glazurnicy, malarze i monterzy pomp ciepła. Nie pracujemy z podwykonawcami.
 
 ## Trzy zasady, które wpisujemy do umowy
 

@@ -19,7 +19,7 @@ Jeśli mieszkanie jest w bloku z lat 60.–80. i nikt nie wymieniał w nim przew
 - w łazience nie ma wyłącznika różnicowoprądowego,
 - instalacja ma dwa przewody bez przewodu ochronnego (gniazda bez bolca).
 
-Aluminium z czasem się utlenia i luzuje na zaciskach. Luźny zacisk się grzeje, a to najczęstsza przyczyna pożarów instalacji w starych blokach.
+Aluminium z czasem się utlenia i luzuje na zaciskach. Luźny zacisk się grzeje, a to częsta przyczyna pożarów instalacji w starych blokach.
 
 ## Jak przebiega wymiana
 
@@ -38,7 +38,7 @@ Tak, jeśli nie przeszkadza Ci kurz. Pracujemy od 8:00 do 16:00, a na noc podł�
 
 ## Co ze wspólnotą lub spółdzielnią
 
-Instalacja od licznika w głąb mieszkania należy do Ciebie i zgoda spółdzielni nie jest potrzebna. Prace na klatce, np. nowy przewód od licznika, wymagają zgłoszenia do administracji. Robimy to za Ciebie, 7 dni przed startem.
+Instalacja od licznika w głąb mieszkania należy do Ciebie, więc jej wymiana zwykle nie wymaga zgody spółdzielni, ale sprawdź regulamin swojej spółdzielni. Prace na klatce, np. nowy przewód od licznika, wymagają zgłoszenia do administracji. Robimy to za Ciebie, 7 dni przed startem.
 
 ## Na co uważać w ofertach
 

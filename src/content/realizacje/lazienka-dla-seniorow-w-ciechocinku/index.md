@@ -4,7 +4,7 @@ data: 2026-08-21
 miejscowosc: Ciechocinek
 usluga: lazienki-pod-klucz
 czasTrwaniaDni: 10
-budzetOrientacyjny: ok. 27 000 zł z materiałami
+budzetOrientacyjny: ok. 36 000 zł z materiałami
 zdjecieGlowne: glowne.jpg
 galeria:
   - zdjecie: przed.jpg
@@ -38,4 +38,4 @@ Wysokość uchwytów i siedziska dobieraliśmy na miejscu, z właścicielką, a 
 
 ## Liczby
 
-10 dni roboczych. Przez czas remontu właścicielka mieszkała u syna w Aleksandrowie Kujawskim, a on codziennie dostawał od nas zdjęcia z postępu prac.
+10 dni roboczych. Robocizna 21 800 zł, materiały 14 200 zł, w tym uchwyty, siedzisko i bateria termostatyczna za ok. 3 100 zł. Przez czas remontu właścicielka mieszkała u syna w Aleksandrowie Kujawskim, a on codziennie dostawał od nas zdjęcia z postępu prac.

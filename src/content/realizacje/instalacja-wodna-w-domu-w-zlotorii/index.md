@@ -19,7 +19,7 @@ seo:
   description: 160 m², 2 łazienki, kuchnia, pralnia i kran ogrodowy. Instalacja PEX z rozdzielaczem, każdy punkt na osobnej pętli. 5 dni roboczych.
 ---
 
-Nowy dom parterowy z poddaszem, 160 m², na osiedlu w Złotorii. Wylewki były już zrobione, ale inwestor chciał wymienić instalację zaprojektowaną na trójnikach na układ z rozdzielaczem.
+Nowy dom parterowy z poddaszem, 160 m², na osiedlu w Złotorii. Wylewki były już zrobione, a instalacji wodnej jeszcze nie było. W projekcie rozpisano ją na trójnikach, ale przed montażem przerobiliśmy go razem z inwestorem na układ z rozdzielaczem.
 
 ## Dlaczego rozdzielacz
 
