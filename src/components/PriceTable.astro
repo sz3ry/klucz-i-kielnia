@@ -1,0 +1,113 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+type Pozycja = NonNullable<CollectionEntry<'strony'>['data']['pozycje']>[number];
+interface Props {
+  items: Pozycja[];
+  caption?: string;
+}
+const { items, caption } = Astro.props;
+---
+
+{
+  items.length > 0 && (
+    <table class="prices">
+      {caption && <caption class="visually-hidden">{caption}</caption>}
+      <thead>
+        <tr>
+          <th scope="col">Praca</th>
+          <th scope="col">Cena brutto</th>
+        </tr>
+      </thead>
+      <tbody>
+        {items.map((p) => (
+          <tr>
+            <th scope="row">
+              {p.nazwa}
+              {p.uwagi && <span class="prices__note">{p.uwagi}</span>}
+            </th>
+            <td>
+              <span class="prices__price">{p.cena}</span>
+              {p.jednostka && <span class="prices__unit">{p.jednostka}</span>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+<style>
+  .prices {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  thead th {
+    text-align: left;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+    font-weight: var(--weight-regular);
+    padding: 0 0 var(--space-2);
+    border-bottom: 2px solid var(--ink);
+  }
+  thead th:last-child,
+  td {
+    text-align: right;
+  }
+  tbody th,
+  td {
+    padding: var(--space-4) 0;
+    border-bottom: var(--border);
+    vertical-align: top;
+  }
+  tbody th {
+    text-align: left;
+    font-weight: var(--weight-bold);
+    padding-right: var(--space-5);
+  }
+  .prices__note {
+    display: block;
+    margin-top: var(--space-1);
+    font-weight: var(--weight-regular);
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+  .prices__price {
+    display: block;
+    font-weight: var(--weight-heavy);
+    font-variant-numeric: tabular-nums;
+  }
+  .prices__unit {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+  /* narrow: the price drops under the name instead of squeezing both columns */
+  @media (max-width: 40rem) {
+    thead {
+      display: none;
+    }
+    tr {
+      display: block;
+      padding: var(--space-4) 0;
+      border-bottom: var(--border);
+    }
+    tbody th,
+    td {
+      display: block;
+      padding: 0;
+      border: 0;
+      text-align: left;
+    }
+    td {
+      margin-top: var(--space-2);
+    }
+    .prices__price,
+    .prices__unit {
+      display: inline;
+    }
+    .prices__unit::before {
+      content: ' · ';
+    }
+  }
+</style>

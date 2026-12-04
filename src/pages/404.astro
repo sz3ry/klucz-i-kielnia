@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import StatusPage from '../components/StatusPage.astro';
+import { mainNav } from '../lib/nav';
+---
+
+<Base title="Nie ma takiej strony (404)" description="Strona, której szukasz, nie istnieje albo zmieniła adres.">
+  <StatusPage
+    title="Nie ma takiej strony"
+    lead="Ta strona nie istnieje albo zmieniła adres. Może szukasz jednej z tych:"
+  >
+    <ul class="links">
+      {mainNav.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+    <div class="status__actions">
+      <a class="status__primary" href="/">Strona główna</a>
+    </div>
+  </StatusPage>
+</Base>
+
+<style>
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-weight: var(--weight-bold);
+  }
+</style>

@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getCompany } from '../lib/company';
+import { brandParts, plural } from '../lib/format';
+
+const company = await getCompany();
+const reviews = (await getCollection('opinie')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
+const count = reviews.length;
+const average = count ? reviews.reduce((s, r) => s + r.data.ocena, 0) / count : 0;
+const averageText = average.toLocaleString('pl-PL', { maximumFractionDigits: 1 });
+const crumbs = [
+  { name: 'Strona główna', path: '/' },
+  { name: 'Opinie', path: '/opinie/' },
+];
+const name = brandParts(company.nazwa).name;
+const lead = count
+  ? `${count} ${plural(count, 'opinia', 'opinie', 'opinii')} klientów, średnia ocena ${averageText} na 5. Każda z imieniem, miejscowością i usługą, której dotyczy.`
+  : 'Opinie klientów pojawią się tu wkrótce.';
+---
+
+<Base title={`Opinie klientów — ${name}`} description={lead} breadcrumbs={crumbs}>
+  <Breadcrumbs items={crumbs} />
+  <PageIntro title="Opinie klientów" lead={lead} />
+  <div class="container grid">
+    {reviews.map((r) => <ReviewCard review={r} />)}
+  </div>
+  <CtaBand />
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+  @media (min-width: 48rem) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageIntro from '../components/PageIntro.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { getCompany } from '../lib/company';
+import { brandParts } from '../lib/format';
+
+const company = await getCompany();
+const items = await getCollection('faq');
+const crumbs = [
+  { name: 'Strona główna', path: '/' },
+  { name: 'Najczęstsze pytania', path: '/faq/' },
+];
+---
+
+<Base
+  title={`Najczęstsze pytania o remont — ${brandParts(company.nazwa).name}, ${company.adres.miasto}`}
+  description="Ceny, terminy, gwarancja i przebieg remontu. Krótkie odpowiedzi na pytania, które klienci zadają nam najczęściej."
+  breadcrumbs={crumbs}
+>
+  <Breadcrumbs items={crumbs} />
+  <PageIntro
+    title="Najczęstsze pytania"
+    lead="Krótko i konkretnie: ile to kosztuje, ile trwa, co z gwarancją. Jeśli nie ma tu Twojego pytania, zadzwoń."
+  />
+  <div class="container">
+    <FaqList items={items} grouped />
+  </div>
+  <CtaBand />
+</Base>

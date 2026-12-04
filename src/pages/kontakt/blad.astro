@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import StatusPage from '../../components/StatusPage.astro';
+import { getCompany } from '../../lib/company';
+import { phoneHref } from '../../lib/format';
+
+const company = await getCompany();
+---
+
+<Base
+  title="Nie udało się wysłać formularza"
+  description="Formularz zawierał błąd. Sprawdź wymagane pola i spróbuj jeszcze raz."
+>
+  <StatusPage
+    title="Nie udało się wysłać formularza"
+    lead="Coś w formularzu się nie zgadzało. Najczęściej brakuje telefonu lub e-maila (wystarczy jedno z nich), wiadomość ma mniej niż 10 znaków albo nie zaznaczono zgody."
+  >
+    <div class="status__actions">
+      <a class="status__primary" href="/kontakt/#formularz">Wróć do formularza</a>
+      <span>albo zadzwoń: <a href={phoneHref(company.telefon)}>{company.telefon}</a></span>
+    </div>
+  </StatusPage>
+</Base>

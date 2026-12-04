@@ -4,10 +4,17 @@
  * Handle uses currentColor so the logo works on plaster and on graphite; the blade is the accent.
  * Wordmark is live text in the display face, so it stays crisp and inherits tokens.
  */
+import { getCompany } from '../lib/company';
+import { brandParts } from '../lib/format';
+
 interface Props {
   tone?: 'light' | 'dark';
 }
 const { tone = 'light' } = Astro.props;
+const { name, tagline } = brandParts((await getCompany()).nazwa);
+// The connecting " i " in the name gets the accent, as in the original wordmark.
+const amp = name.indexOf(' i ');
+const [before, after] = amp > 0 ? [name.slice(0, amp), name.slice(amp + 3)] : [name, ''];
 ---
 
 <span class:list={['logo', `logo--${tone}`]}>
@@ -20,8 +27,8 @@ const { tone = 'light' } = Astro.props;
       d="M3 13H29L16 31Z M15.2 20.47A2.6 2.6 0 1 1 16.8 20.47L17.6 25H14.4Z"></path>
   </svg>
   <span class="logo__text">
-    <span class="logo__word">Klucz <span class="logo__amp">i</span> Kielnia</span>
-    <span class="logo__sub">remonty i instalacje</span>
+    <span class="logo__word">{after ? <>{before} <span class="logo__amp">i</span> {after}</> : before}</span>
+    {tagline && <span class="logo__sub">{tagline}</span>}
   </span>
 </span>
 

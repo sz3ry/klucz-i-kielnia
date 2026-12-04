@@ -1,0 +1,46 @@
+---
+/** Full-page message for form results and 404: heading, text and the way back. */
+interface Props {
+  title: string;
+  lead: string;
+}
+const { title, lead } = Astro.props;
+---
+
+<section class="status container">
+  <h1>{title}</h1>
+  <p class="status__lead">{lead}</p>
+  <slot />
+</section>
+
+<style>
+  .status {
+    padding-block: var(--space-8);
+  }
+  h1 {
+    max-width: 20ch;
+  }
+  .status__lead {
+    font-size: var(--text-lg);
+    max-width: 52ch;
+  }
+  .status :global(.status__actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    align-items: center;
+    margin-top: var(--space-6);
+  }
+  .status :global(.status__primary) {
+    display: inline-block;
+    padding: var(--space-3) var(--space-5);
+    background: var(--accent);
+    color: var(--on-accent);
+    border-radius: var(--radius);
+    font-weight: var(--weight-heavy);
+    text-decoration: none;
+  }
+  .status :global(.status__primary:hover) {
+    background: var(--accent-text);
+  }
+</style>

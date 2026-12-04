@@ -1,0 +1,82 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Prose from '../../components/Prose.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCompany } from '../../lib/company';
+import { brandParts, formatDate, isoDate } from '../../lib/format';
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection('poradnik');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+const { post } = Astro.props as { post: CollectionEntry<'poradnik'> };
+const { title, lead, data, zdjecie, seo } = post.data;
+const { Content } = await render(post);
+const company = await getCompany();
+const crumbs = [
+  { name: 'Strona główna', path: '/' },
+  { name: 'Poradnik', path: '/poradnik/' },
+  { name: title, path: `/poradnik/${post.id}/` },
+];
+---
+
+<Base title={seo?.title ?? title} description={seo?.description ?? lead} image={zdjecie} breadcrumbs={crumbs}>
+  <Breadcrumbs items={crumbs} />
+  <article>
+    <PageIntro title={title} lead={lead}>
+      <p class="byline">
+        <time datetime={isoDate(data)}>{formatDate(data)}</time> · {brandParts(company.nazwa).name}
+      </p>
+    </PageIntro>
+    {
+      zdjecie && (
+        <div class="container">
+          <Picture
+            src={zdjecie}
+            alt={title}
+            formats={['avif', 'webp']}
+            widths={[400, 700, 1000, 1400]}
+            sizes="(min-width: 76rem) 72rem, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="cover"
+          />
+        </div>
+      )
+    }
+    <div class="container body">
+      <Prose><Content /></Prose>
+    </div>
+  </article>
+  <div class="container">
+    <p class="back"><a href="/poradnik/">Wszystkie artykuły poradnika</a></p>
+  </div>
+  <CtaBand />
+</Base>
+
+<style>
+  .byline {
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+  .container :global(.cover) {
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .body {
+    padding-top: var(--space-7);
+  }
+  .back {
+    padding-top: var(--space-6);
+    margin-bottom: 0;
+  }
+</style>

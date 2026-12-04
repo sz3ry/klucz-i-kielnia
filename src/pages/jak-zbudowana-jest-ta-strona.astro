@@ -1,0 +1,39 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Prose from '../components/Prose.astro';
+
+const page = await getEntry('strony', 'jak-zbudowana');
+if (!page) throw new Error('Missing src/content/strony/jak-zbudowana.md');
+const { Content } = await render(page);
+const crumbs = [
+  { name: 'Strona główna', path: '/' },
+  { name: page.data.title, path: '/jak-zbudowana-jest-ta-strona/' },
+];
+---
+
+<Base
+  title={page.data.seo?.title ?? page.data.title}
+  description={page.data.seo?.description ?? page.data.lead}
+  breadcrumbs={crumbs}
+>
+  <Breadcrumbs items={crumbs} />
+  <PageIntro title={page.data.title} lead={page.data.lead} />
+  <div class="container">
+    <Prose class="wide"><Content /></Prose>
+  </div>
+</Base>
+
+<style>
+  /* the WordPress comparison table needs more than the reading measure */
+  .container :global(.wide) {
+    max-width: 60rem;
+  }
+  .container :global(.wide p),
+  .container :global(.wide ul),
+  .container :global(.wide ol) {
+    max-width: var(--measure);
+  }
+</style>

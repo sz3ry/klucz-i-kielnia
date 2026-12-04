@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
+import { formatDate, isoDate } from '../lib/format';
+
+interface Props {
+  review: CollectionEntry<'opinie'>;
+  large?: boolean;
+}
+const { review, large = false } = Astro.props;
+const { autor, miejscowosc, ocena, data, tresc, usluga } = review.data;
+const service = usluga ? await getEntry(usluga) : undefined;
+---
+
+<figure class:list={['review', { 'review--large': large }]}>
+  <p class="review__stars">
+    <span aria-hidden="true">{'★'.repeat(ocena)}{'☆'.repeat(5 - ocena)}</span>
+    <span class="visually-hidden">Ocena {ocena} na 5</span>
+  </p>
+  <blockquote>
+    <p>{tresc}</p>
+  </blockquote>
+  <figcaption>
+    <strong>{autor}</strong>, {miejscowosc}
+    <span class="review__meta">
+      <time datetime={isoDate(data)}>{formatDate(data)}</time>
+      {service && <> · <a href={`/uslugi/${service.id}/`}>{service.data.title}</a></>}
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .review {
+    margin: 0;
+    padding: var(--space-5);
+    background: var(--surface);
+    border: var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .review__stars {
+    margin: 0 0 var(--space-3);
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    font-size: var(--text-lg);
+    line-height: 1;
+  }
+  blockquote {
+    margin: 0 0 var(--space-4);
+    flex: 1;
+  }
+  blockquote p {
+    margin: 0;
+  }
+  .review--large blockquote p {
+    font-size: var(--text-lg);
+    line-height: 1.5;
+  }
+  figcaption {
+    font-size: var(--text-sm);
+  }
+  .review__meta {
+    display: block;
+    color: var(--ink-muted);
+  }
+  .review__meta a {
+    color: var(--ink-muted);
+  }
+</style>

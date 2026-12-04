@@ -1,0 +1,140 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import AreaMap from '../../components/AreaMap.astro';
+import Prose from '../../components/Prose.astro';
+import { getCompany } from '../../lib/company';
+import { phoneHref } from '../../lib/format';
+
+const page = await getEntry('strony', 'kontakt');
+if (!page) throw new Error('Missing src/content/strony/kontakt.md');
+const { Content } = await render(page);
+const company = await getCompany();
+const crumbs = [
+  { name: 'Strona główna', path: '/' },
+  { name: page.data.title, path: '/kontakt/' },
+];
+---
+
+<Base
+  title={page.data.seo?.title ?? page.data.title}
+  description={page.data.seo?.description ?? page.data.lead}
+  breadcrumbs={crumbs}
+>
+  <Breadcrumbs items={crumbs} />
+  <PageIntro title={page.data.title} lead={page.data.lead} />
+
+  <div class="container layout">
+    <div class="details">
+      <dl>
+        <div>
+          <dt>Telefon</dt>
+          <dd><a class="details__phone" href={phoneHref(company.telefon)}>{company.telefon}</a></dd>
+        </div>
+        <div>
+          <dt>E-mail</dt>
+          <dd><a href={`mailto:${company.email}`}>{company.email}</a></dd>
+        </div>
+        <div>
+          <dt>Adres</dt>
+          <dd>
+            <address>
+              {company.adres.ulica}<br />
+              {company.adres.kod} {company.adres.miasto}
+            </address>
+          </dd>
+        </div>
+        {
+          company.godziny.length > 0 && (
+            <div>
+              <dt>Godziny pracy</dt>
+              <dd>
+                <ul class="details__hours">
+                  {company.godziny.map((g) => (
+                    <li>
+                      {g.dni}: {g.od}–{g.do}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          )
+        }
+        <div>
+          <dt>NIP</dt>
+          <dd>{company.nip}</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="form-block">
+      <h2 class="form-title">Napisz do nas</h2>
+      <ContactForm />
+    </div>
+
+    <Prose class="notes"><Content /></Prose>
+  </div>
+
+  <section class="container area" aria-label="Obszar działania">
+    <AreaMap />
+  </section>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: var(--space-4);
+  }
+  dt {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+  dd {
+    margin: 0;
+    font-weight: var(--weight-bold);
+  }
+  address {
+    font-style: normal;
+  }
+  .details__phone {
+    font-size: var(--text-h3);
+    font-weight: var(--weight-heavy);
+    white-space: nowrap;
+  }
+  .details__hours {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .form-title {
+    font-size: var(--text-h3);
+  }
+  .area {
+    padding-top: var(--space-8);
+  }
+  @media (min-width: 64rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-areas: 'details form' 'notes form';
+    }
+    .details {
+      grid-area: details;
+    }
+    .form-block {
+      grid-area: form;
+    }
+    .layout :global(.notes) {
+      grid-area: notes;
+    }
+  }
+</style>

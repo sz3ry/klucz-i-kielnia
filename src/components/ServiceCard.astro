@@ -1,0 +1,111 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { formatPrice } from '../lib/format';
+
+interface Props {
+  service: CollectionEntry<'uslugi'>;
+  /** row: compact line for lists (no photo); card: photo on top. */
+  variant?: 'row' | 'card';
+  headingLevel?: 'h2' | 'h3';
+}
+const { service, variant = 'card', headingLevel: H = 'h3' } = Astro.props;
+const { title, lead, cenaOd, zdjecie } = service.data;
+const href = `/uslugi/${service.id}/`;
+---
+
+<article class:list={['service', `service--${variant}`]}>
+  {
+    variant === 'card' && zdjecie && (
+      <Picture
+        src={zdjecie}
+        alt={title}
+        formats={['avif', 'webp']}
+        widths={[360, 560, 760]}
+        sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 100vw"
+        class="service__img"
+      />
+    )
+  }
+  <div class="service__body">
+    <H class="service__title"><a href={href}>{title}</a></H>
+    <p class="service__lead">{lead}</p>
+  </div>
+  {cenaOd !== undefined && <p class="service__price"><span>od</span> {formatPrice(cenaOd)}</p>}
+</article>
+
+<style>
+  .service {
+    position: relative;
+  }
+  .service__title {
+    font-size: var(--text-h3);
+    margin-bottom: var(--space-2);
+  }
+  .service__title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  /* whole card is clickable through the heading link */
+  .service__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .service:hover .service__title a {
+    color: var(--accent-text);
+    text-decoration: underline;
+  }
+  .service__lead {
+    color: var(--ink-muted);
+    margin: 0;
+  }
+  .service__price {
+    margin: 0;
+    font-weight: var(--weight-heavy);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .service__price span {
+    font-weight: var(--weight-regular);
+    color: var(--ink-muted);
+  }
+
+  /* row */
+  .service--row {
+    display: grid;
+    gap: var(--space-2) var(--space-6);
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--ink);
+  }
+  @media (min-width: 48rem) {
+    .service--row {
+      grid-template-columns: 1fr auto;
+      align-items: baseline;
+    }
+    .service--row .service__price {
+      font-size: var(--text-lg);
+    }
+  }
+
+  /* card */
+  .service--card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+  .service--card :global(.service__img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .service--card .service__body {
+    padding: var(--space-5) var(--space-5) var(--space-3);
+    flex: 1;
+  }
+  .service--card .service__price {
+    padding: var(--space-3) var(--space-5) var(--space-5);
+  }
+</style>

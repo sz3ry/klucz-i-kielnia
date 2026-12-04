@@ -1,0 +1,79 @@
+---
+/** Typography for Markdown bodies edited in the CMS (headings, lists, tables, quotes). */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={['prose', className]}><slot /></div>
+
+<style>
+  .prose {
+    max-width: var(--measure);
+  }
+  .prose :global(h2) {
+    font-size: var(--text-h3);
+    margin-top: var(--space-7);
+  }
+  .prose :global(h3) {
+    font-family: var(--font-body-stack);
+    font-weight: var(--weight-heavy);
+    font-size: var(--text-lg);
+    letter-spacing: 0;
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
+  }
+  .prose :global(> :first-child) {
+    margin-top: 0;
+  }
+  .prose :global(ul),
+  .prose :global(ol) {
+    margin: 0 0 var(--space-5);
+    padding-left: var(--space-5);
+  }
+  .prose :global(li) {
+    margin-bottom: var(--space-2);
+  }
+  .prose :global(li::marker) {
+    color: var(--accent-text);
+    font-weight: var(--weight-bold);
+  }
+  .prose :global(strong) {
+    font-weight: var(--weight-heavy);
+  }
+  .prose :global(code) {
+    font-size: 0.95em;
+    padding: 0 var(--space-1);
+    background: var(--surface);
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+  .prose :global(blockquote) {
+    margin: 0 0 var(--space-5);
+    padding-left: var(--space-4);
+    border-left: 4px solid var(--accent);
+  }
+  .prose :global(table) {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin-bottom: var(--space-6);
+    font-size: var(--text-sm);
+  }
+  .prose :global(th),
+  .prose :global(td) {
+    text-align: left;
+    vertical-align: top;
+    padding: var(--space-3);
+    border-bottom: var(--border);
+    min-width: 12rem;
+  }
+  .prose :global(thead th) {
+    border-bottom: 2px solid var(--ink);
+  }
+  .prose :global(img) {
+    border-radius: var(--radius);
+  }
+</style>

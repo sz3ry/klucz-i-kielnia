@@ -1,0 +1,48 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import PageIntro from '../components/PageIntro.astro';
+import PriceTable from '../components/PriceTable.astro';
+import Prose from '../components/Prose.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const page = await getEntry('strony', 'cennik');
+if (!page) throw new Error('Missing src/content/strony/cennik.md');
+const { Content } = await render(page);
+const crumbs = [
+  { name: 'Strona główna', path: '/' },
+  { name: page.data.title, path: '/cennik/' },
+];
+---
+
+<Base
+  title={page.data.seo?.title ?? page.data.title}
+  description={page.data.seo?.description ?? page.data.lead}
+  breadcrumbs={crumbs}
+>
+  <Breadcrumbs items={crumbs} />
+  <PageIntro title={page.data.title} lead={page.data.lead} />
+  <div class="container layout">
+    <PriceTable items={page.data.pozycje ?? []} caption={page.data.title} />
+    <Prose class="layout__notes"><Content /></Prose>
+  </div>
+  <CtaBand title="Dokładna cena po oględzinach" />
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    gap: var(--space-7);
+    align-items: start;
+  }
+  @media (min-width: 64rem) {
+    .layout {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    }
+    .layout :global(.layout__notes) {
+      position: sticky;
+      top: var(--space-5);
+    }
+  }
+</style>

@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { miniMarkdown } from '../lib/mini-markdown';
+
+interface Props {
+  items: CollectionEntry<'faq'>[];
+  /** Group under category headings (FAQ page) or a flat list (other pages). */
+  grouped?: boolean;
+}
+const { items, grouped = false } = Astro.props;
+
+const LABELS: Record<CollectionEntry<'faq'>['data']['kategoria'], string> = {
+  ogolne: 'Ogólne',
+  ceny: 'Ceny',
+  terminy: 'Terminy',
+  gwarancja: 'Gwarancja',
+};
+const sorted = [...items].sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const groups = grouped
+  ? (Object.keys(LABELS) as (keyof typeof LABELS)[])
+      .map((k) => ({ label: LABELS[k], items: sorted.filter((i) => i.data.kategoria === k) }))
+      .filter((g) => g.items.length > 0)
+  : [{ label: undefined, items: sorted }];
+---
+
+{
+  groups.map((g) => (
+    <section class="faq-group">
+      {g.label && <h2>{g.label}</h2>}
+      <dl class="faq">
+        {g.items.map((i) => (
+          <div class="faq__item">
+            <dt>{i.data.pytanie}</dt>
+            <dd set:html={miniMarkdown(i.data.odpowiedz)} />
+          </div>
+        ))}
+      </dl>
+    </section>
+  ))
+}
+
+<style>
+  .faq-group + .faq-group {
+    margin-top: var(--space-7);
+  }
+  .faq {
+    margin: 0;
+  }
+  .faq__item {
+    display: grid;
+    gap: var(--space-2) var(--space-6);
+    padding-block: var(--space-5);
+    border-top: var(--border);
+  }
+  dt {
+    font-weight: var(--weight-heavy);
+    font-size: var(--text-lg);
+    line-height: 1.35;
+  }
+  dd {
+    margin: 0;
+  }
+  dd :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  @media (min-width: 56rem) {
+    .faq__item {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+</style>

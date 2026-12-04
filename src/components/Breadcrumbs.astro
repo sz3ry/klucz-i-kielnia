@@ -1,0 +1,56 @@
+---
+/** Visible breadcrumbs. Pass the same array to Base (`breadcrumbs`) so the JSON-LD matches. */
+export interface Crumb {
+  name: string;
+  path: string;
+}
+interface Props {
+  items: Crumb[];
+}
+const { items } = Astro.props;
+---
+
+{
+  items.length > 1 && (
+    <nav class="crumbs container" aria-label="Okruszki">
+      <ol>
+        {items.map((c, i) =>
+          i === items.length - 1 ? (
+            <li aria-current="page">{c.name}</li>
+          ) : (
+            <li>
+              <a href={c.path}>{c.name}</a>
+            </li>
+          ),
+        )}
+      </ol>
+    </nav>
+  )
+}
+
+<style>
+  .crumbs {
+    padding-block: var(--space-4) 0;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+  }
+  li + li::before {
+    content: '/';
+    margin-right: var(--space-2);
+    color: var(--ink-muted);
+  }
+  a {
+    color: var(--ink);
+  }
+  [aria-current='page'] {
+    color: var(--ink-muted);
+  }
+</style>

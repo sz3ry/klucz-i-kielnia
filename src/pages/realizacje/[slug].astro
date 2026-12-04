@@ -1,0 +1,175 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Prose from '../../components/Prose.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { formatDate, isoDate, plural } from '../../lib/format';
+
+export const getStaticPaths = (async () => {
+  const projects = await getCollection('realizacje');
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}) satisfies GetStaticPaths;
+
+const { project } = Astro.props as { project: CollectionEntry<'realizacje'> };
+const { title, data, miejscowosc, czasTrwaniaDni, budzetOrientacyjny, zdjecieGlowne, galeria, seo } = project.data;
+const service = await getEntry(project.data.usluga);
+if (!service) throw new Error(`Realizacja ${project.id}: unknown usluga ${project.data.usluga.id}`);
+const { Content } = await render(project);
+
+
+const crumbs = [
+  { name: 'Strona główna', path: '/' },
+  { name: 'Realizacje', path: '/realizacje/' },
+  { name: title, path: `/realizacje/${project.id}/` },
+];
+const description = seo?.description ?? `${title}. ${miejscowosc}, ${czasTrwaniaDni} dni roboczych.`;
+---
+
+<Base title={seo?.title ?? title} description={description} image={zdjecieGlowne} breadcrumbs={crumbs}>
+  <Breadcrumbs items={crumbs} />
+  <PageIntro title={title}>
+    <dl class="facts">
+      <div>
+        <dt>Miejsce</dt>
+        <dd>{miejscowosc}</dd>
+      </div>
+      <div>
+        <dt>Usługa</dt>
+        <dd><a href={`/uslugi/${service.id}/`}>{service.data.title}</a></dd>
+      </div>
+      <div>
+        <dt>Czas</dt>
+        <dd>{czasTrwaniaDni} {plural(czasTrwaniaDni, 'dzień roboczy', 'dni robocze', 'dni roboczych')}</dd>
+      </div>
+      {
+        budzetOrientacyjny && (
+          <div>
+            <dt>Budżet</dt>
+            <dd>{budzetOrientacyjny}</dd>
+          </div>
+        )
+      }
+      <div>
+        <dt>Zakończenie</dt>
+        <dd><time datetime={isoDate(data)}>{formatDate(data)}</time></dd>
+      </div>
+    </dl>
+  </PageIntro>
+
+  <div class="container">
+    <Picture
+      src={zdjecieGlowne}
+      alt={`${title} — ${miejscowosc}`}
+      formats={['avif', 'webp']}
+      widths={[400, 700, 1000, 1400]}
+      sizes="(min-width: 76rem) 72rem, 100vw"
+      loading="eager"
+      fetchpriority="high"
+      class="main-img"
+    />
+  </div>
+
+  <div class="container layout">
+    <Prose><Content /></Prose>
+  </div>
+
+  {
+    galeria.length > 0 && (
+      <section class="container gallery" aria-labelledby="galeria-title">
+        <h2 id="galeria-title">Zdjęcia z budowy</h2>
+        <div class="gallery__grid">
+          {galeria.map((g, i) => (
+            <figure>
+              <Picture
+                src={g.zdjecie}
+                alt={g.podpis ?? `${title} — zdjęcie ${i + 1}`}
+                formats={['avif', 'webp']}
+                widths={[360, 560, 800]}
+                sizes="(min-width: 64rem) 23rem, (min-width: 40rem) 45vw, 100vw"
+              />
+              {g.podpis && <figcaption>{g.podpis}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <div class="container">
+    <p class="back">
+      <a href={`/uslugi/${service.id}/`}>Więcej o usłudze: {service.data.title}</a>
+      <a href="/realizacje/">Wszystkie realizacje</a>
+    </p>
+  </div>
+
+  <CtaBand title="Masz podobny remont?" />
+</Base>
+
+<style>
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-6);
+    margin: var(--space-2) 0 0;
+  }
+  .facts dt {
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+  .facts dd {
+    margin: 0;
+    font-weight: var(--weight-bold);
+  }
+  .container :global(.main-img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    max-height: 70vh;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .layout {
+    padding-top: var(--space-7);
+  }
+  .gallery {
+    padding-top: var(--space-7);
+  }
+  .gallery__grid {
+    display: grid;
+    gap: var(--space-5);
+  }
+  figure {
+    margin: 0;
+  }
+  figure :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  figcaption {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+  .back {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding-top: var(--space-6);
+    margin-bottom: 0;
+  }
+  @media (min-width: 40rem) {
+    .gallery__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .gallery__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

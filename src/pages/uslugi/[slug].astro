@@ -1,0 +1,147 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Prose from '../../components/Prose.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { formatPrice } from '../../lib/format';
+
+export const getStaticPaths = (async () => {
+  const services = await getCollection('uslugi');
+  return services.map((service) => ({ params: { slug: service.id }, props: { service } }));
+}) satisfies GetStaticPaths;
+
+const { service } = Astro.props as { service: CollectionEntry<'uslugi'> };
+const { title, lead, cenaOd, zdjecie, seo } = service.data;
+const { Content } = await render(service);
+
+const projects = (await getCollection('realizacje', (r) => r.data.usluga.id === service.id)).sort(
+  (a, b) => b.data.data.getTime() - a.data.data.getTime(),
+);
+const reviews = (await getCollection('opinie', (o) => o.data.usluga?.id === service.id))
+  .sort((a, b) => b.data.data.getTime() - a.data.data.getTime())
+  .slice(0, 2);
+
+const crumbs = [
+  { name: 'Strona główna', path: '/' },
+  { name: 'Usługi', path: '/uslugi/' },
+  { name: title, path: `/uslugi/${service.id}/` },
+];
+---
+
+<Base title={seo?.title ?? title} description={seo?.description ?? lead} image={zdjecie} breadcrumbs={crumbs}>
+  <Breadcrumbs items={crumbs} />
+  <PageIntro title={title} lead={lead}>
+    {
+      cenaOd !== undefined && (
+        <p class="price">
+          od <strong>{formatPrice(cenaOd)}</strong> · <a href="/cennik/">szczegóły w cenniku</a>
+        </p>
+      )
+    }
+  </PageIntro>
+
+  <div class="container layout">
+    {
+      zdjecie && (
+        <Picture
+          src={zdjecie}
+          alt={title}
+          formats={['avif', 'webp']}
+          widths={[360, 560, 760, 1000]}
+          sizes="(min-width: 64rem) 26rem, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="layout__img"
+          pictureAttributes={{ class: 'layout__pic' }}
+        />
+      )
+    }
+    <Prose class="layout__text"><Content /></Prose>
+  </div>
+
+  {
+    projects.length > 0 && (
+      <section class="container section" aria-labelledby="realizacje-title">
+        <h2 id="realizacje-title">Realizacje: {title.toLowerCase()}</h2>
+        <div class="cards">
+          {projects.map((p) => (
+            <ProjectCard project={p} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    reviews.length > 0 && (
+      <section class="container section" aria-labelledby="opinie-title">
+        <h2 id="opinie-title">Opinie klientów</h2>
+        <div class="cards">
+          {reviews.map((r) => (
+            <ReviewCard review={r} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand title={`Wycena: ${title.toLowerCase()}`} />
+</Base>
+
+<style>
+  .price {
+    margin: var(--space-4) 0 0;
+    font-size: var(--text-lg);
+  }
+  .price strong {
+    font-weight: var(--weight-heavy);
+    white-space: nowrap;
+  }
+  .layout {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .layout :global(.layout__img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .section {
+    padding-top: var(--space-8);
+  }
+  .cards {
+    display: grid;
+    gap: var(--space-5);
+  }
+  @media (min-width: 40rem) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) 26rem;
+    }
+    .layout :global(.layout__text) {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .layout :global(.layout__pic) {
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: var(--space-5);
+    }
+    .cards {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

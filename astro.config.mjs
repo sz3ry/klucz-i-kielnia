@@ -32,7 +32,11 @@ export default defineConfig({
   site,
   output: 'static',
   trailingSlash: 'always',
-  integrations: [sitemap(), cmsSiteUrl()],
+  integrations: [
+    // Form result pages are not landing pages: keep them out of the sitemap.
+    sitemap({ filter: (page) => !/\/kontakt\/(dziekujemy|blad)\/$/.test(page) }),
+    cmsSiteUrl(),
+  ],
   fonts: [
     {
       name: 'Krona One',

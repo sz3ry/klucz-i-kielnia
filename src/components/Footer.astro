@@ -1,15 +1,10 @@
 ---
 import Logo from './Logo.astro';
-import { companyFallback as company } from '../lib/company-fallback';
+import { getCompany } from '../lib/company';
+import { phoneHref } from '../lib/format';
+import { footerNav, mainNav } from '../lib/nav';
 
-const links = [
-  { href: '/uslugi/', label: 'Usługi' },
-  { href: '/realizacje/', label: 'Realizacje' },
-  { href: '/cennik/', label: 'Cennik' },
-  { href: '/opinie/', label: 'Opinie' },
-  { href: '/poradnik/', label: 'Poradnik' },
-  { href: '/kontakt/', label: 'Kontakt' },
-];
+const company = await getCompany();
 const year = new Date().getFullYear();
 ---
 
@@ -18,28 +13,34 @@ const year = new Date().getFullYear();
     <div class="site-footer__brand">
       <Logo tone="dark" />
       <p>
-        Rodzinna firma z Torunia od {company.since} roku. Remont bez niespodzianek: cena i termin zapisane
-        w umowie, zdjęcia postępu prac codziennie.
+        {company.haslo}: cena i termin zapisane w umowie, zdjęcia postępu prac codziennie. Działamy od
+        {' '}{company.rokZalozenia} roku.
       </p>
     </div>
 
     <div>
       <h2 class="site-footer__heading">Kontakt</h2>
       <address>
-        {company.street}<br />
-        {company.postalCode} {company.city}<br />
-        <a href={company.phoneHref}>{company.phone}</a><br />
+        {company.adres.ulica}<br />
+        {company.adres.kod} {company.adres.miasto}<br />
+        <a href={phoneHref(company.telefon)}>{company.telefon}</a><br />
         <a href={`mailto:${company.email}`}>{company.email}</a><br />
         NIP {company.nip}
       </address>
-      <p class="site-footer__area">Pracujemy: {company.area}</p>
+      {
+        company.godziny.length > 0 && (
+          <ul class="site-footer__hours">
+            {company.godziny.map((g) => <li>{g.dni}: {g.od}–{g.do}</li>)}
+          </ul>
+        )
+      }
+      <p class="site-footer__area">Pracujemy: {company.adres.miasto} i okolice do {company.promienKm} km</p>
     </div>
 
     <nav aria-label="Stopka">
       <h2 class="site-footer__heading">Strona</h2>
       <ul>
-        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
-        <li><a href="/jak-zbudowana-jest-ta-strona/">Jak zbudowana jest ta strona</a></li>
+        {[...mainNav, ...footerNav].map((l) => <li><a href={l.href}>{l.label}</a></li>)}
       </ul>
     </nav>
   </div>
@@ -100,6 +101,12 @@ const year = new Date().getFullYear();
   }
   .site-footer__area {
     margin-top: var(--space-3);
+  }
+  .site-footer .site-footer__hours {
+    margin-top: var(--space-3);
+    gap: 0;
+    color: var(--dark-ink-muted);
+    font-variant-numeric: tabular-nums;
   }
   .site-footer ul {
     list-style: none;

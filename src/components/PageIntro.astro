@@ -1,0 +1,28 @@
+---
+/** Page heading block shared by inner pages: H1, optional lead and an optional slot (facts, date). */
+interface Props {
+  title: string;
+  lead?: string;
+}
+const { title, lead } = Astro.props;
+---
+
+<header class="intro container">
+  <h1>{title}</h1>
+  {lead && <p class="intro__lead">{lead}</p>}
+  <slot />
+</header>
+
+<style>
+  .intro {
+    padding-block: var(--space-6) var(--space-6);
+  }
+  h1 {
+    max-width: 22ch;
+  }
+  .intro__lead {
+    font-size: var(--text-lg);
+    max-width: 56ch;
+    margin: 0;
+  }
+</style>

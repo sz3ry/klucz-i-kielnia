@@ -42,7 +42,7 @@ h2 { font-size: var(--text-h2); }
 h3 { font-size: var(--text-h3); }
 
 /* Long Polish words must never cause horizontal scroll at 360 px. */
-h1, h2, h3, h4, p, li, dd, dt, td, th, figcaption, blockquote {
+h1, h2, h3, h4, p, li, dd, dt, td, th, figcaption, blockquote, address, a, label, summary {
   hyphens: auto;
   overflow-wrap: anywhere;
 }

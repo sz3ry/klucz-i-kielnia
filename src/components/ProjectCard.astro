@@ -1,0 +1,127 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
+import { plural } from '../lib/format';
+
+interface Props {
+  project: CollectionEntry<'realizacje'>;
+  sizes?: string;
+  headingLevel?: 'h2' | 'h3';
+  /** Photo stretches to fill a taller grid cell (featured card on the home page). */
+  feature?: boolean;
+}
+const {
+  project,
+  sizes = '(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 100vw',
+  headingLevel: H = 'h3',
+  feature = false,
+} = Astro.props;
+const { title, miejscowosc, czasTrwaniaDni, budzetOrientacyjny, zdjecieGlowne } = project.data;
+---
+
+<article class:list={['project', { 'project--feature': feature }]}>
+  <Picture
+    src={zdjecieGlowne}
+    alt={`${title} — ${miejscowosc}`}
+    formats={['avif', 'webp']}
+    widths={[360, 560, 760, 1100]}
+    sizes={sizes}
+    class="project__img"
+    pictureAttributes={{ class: 'project__pic' }}
+  />
+  <div class="project__body">
+    <p class="project__place">{miejscowosc}</p>
+    <H class="project__title"><a href={`/realizacje/${project.id}/`}>{title}</a></H>
+    <dl class="project__facts">
+      <div>
+        <dt>Czas</dt>
+        <dd>{czasTrwaniaDni} {plural(czasTrwaniaDni, 'dzień roboczy', 'dni robocze', 'dni roboczych')}</dd>
+      </div>
+      {
+        budzetOrientacyjny && (
+          <div>
+            <dt>Budżet</dt>
+            <dd>{budzetOrientacyjny}</dd>
+          </div>
+        )
+      }
+    </dl>
+  </div>
+</article>
+
+<style>
+  .project {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background: var(--surface);
+    border: var(--border);
+    border-radius: var(--radius);
+  }
+  .project :global(.project__img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+  .project--feature :global(.project__pic) {
+    position: relative;
+    display: block;
+    flex: 1;
+    min-height: 16rem;
+  }
+  .project--feature :global(.project__img) {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .project--feature .project__body {
+    flex: none;
+  }
+  .project__body {
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+  .project__place {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+    color: var(--accent-text);
+  }
+  .project__title {
+    font-size: var(--text-h3);
+    margin-bottom: var(--space-4);
+  }
+  .project__title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .project__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .project:hover .project__title a {
+    color: var(--accent-text);
+    text-decoration: underline;
+  }
+  .project__facts {
+    margin: auto 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    padding-top: var(--space-3);
+    border-top: var(--border);
+    font-size: var(--text-sm);
+  }
+  .project__facts dt {
+    color: var(--ink-muted);
+  }
+  .project__facts dd {
+    margin: 0;
+    font-weight: var(--weight-bold);
+  }
+</style>

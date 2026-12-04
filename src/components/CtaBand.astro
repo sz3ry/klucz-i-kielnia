@@ -1,0 +1,92 @@
+---
+import { getCompany } from '../lib/company';
+import { phoneHref } from '../lib/format';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+const company = await getCompany();
+const {
+  title = 'Umów bezpłatne oględziny',
+  text = `Przyjeżdżamy, mierzymy i w ciągu 2 dni roboczych wysyłamy kosztorys. ${company.adres.miasto} i do ${company.promienKm} km od miasta.`,
+} = Astro.props;
+---
+
+<section class="cta" aria-labelledby="cta-title">
+  <div class="container cta__inner">
+    <div>
+      <h2 id="cta-title">{title}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="cta__actions">
+      <a class="cta__phone" href={phoneHref(company.telefon)}>
+        <span>Zadzwoń</span>
+        <strong>{company.telefon}</strong>
+      </a>
+      <a class="cta__link" href="/kontakt/#formularz">albo napisz przez formularz</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    margin-top: var(--space-8);
+    /* sits flush on the footer, which brings its own top margin */
+    margin-bottom: calc(-1 * var(--space-8));
+    background: var(--surface);
+    border-block: var(--border);
+  }
+  .cta__inner {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-7);
+    align-items: center;
+  }
+  h2 {
+    margin-bottom: var(--space-3);
+  }
+  p {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+  .cta__actions {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+  .cta__phone {
+    display: inline-flex;
+    flex-direction: column;
+    padding: var(--space-3) var(--space-5);
+    background: var(--accent);
+    color: var(--on-accent);
+    border-radius: var(--radius);
+    text-decoration: none;
+    line-height: 1.25;
+  }
+  .cta__phone:hover {
+    background: var(--accent-text);
+  }
+  .cta__phone span {
+    font-size: var(--text-sm);
+  }
+  .cta__phone strong {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-heavy);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .cta__link {
+    color: var(--ink);
+    font-weight: var(--weight-bold);
+  }
+  @media (min-width: 48rem) {
+    .cta__inner {
+      grid-template-columns: 1.6fr 1fr;
+    }
+    .cta__actions {
+      justify-items: end;
+    }
+  }
+</style>

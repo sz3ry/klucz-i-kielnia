@@ -1,20 +1,236 @@
 ---
-// Placeholder homepage: Task 8 builds the real one on top of Base.astro.
+import { getCollection, getEntry, render } from 'astro:content';
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import AreaMap from '../components/AreaMap.astro';
+import CtaBand from '../components/CtaBand.astro';
+import heroImage from '../assets/hero.jpg';
+import teamImage from '../assets/zespol/marek-i-ewa.jpg';
+
+const page = await getEntry('strony', 'glowna');
+if (!page) throw new Error('Missing src/content/strony/glowna.md');
+const { Content } = await render(page);
+
+const services = (await getCollection('uslugi')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
+const featured = (await getCollection('realizacje', (r) => r.data.wyrozniona))
+  .sort((a, b) => b.data.data.getTime() - a.data.data.getTime())
+  .slice(0, 3);
+const reviews = (await getCollection('opinie')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime()).slice(0, 3);
 ---
 
 <Base
-  title="Klucz i Kielnia — remonty i instalacje w Toruniu"
-  description="Rodzinna firma remontowa z Torunia: hydraulika, elektryka, łazienki pod klucz, pompy ciepła. Cena i termin w umowie."
+  title={page.data.seo?.title ?? page.data.title}
+  description={page.data.seo?.description ?? page.data.lead}
+  image={heroImage}
 >
-  <section class="container placeholder">
-    <h1>Remont bez niespodzianek</h1>
-    <p>Hydraulika, elektryka, łazienki pod klucz i pompy ciepła w Toruniu i okolicach do 40 km.</p>
+  <Hero
+    title={page.data.title}
+    lead={page.data.lead}
+    image={heroImage}
+    imageAlt="Dwóch fachowców w grafitowych ubraniach roboczych w jasnym, remontowanym mieszkaniu"
+  />
+
+  <section class="promise" aria-label="Jak pracujemy">
+    <div class="container promise__body">
+      <Picture
+        src={teamImage}
+        alt="Marek i Ewa Wiśniewscy, właściciele firmy"
+        formats={['avif', 'webp']}
+        widths={[360, 560, 760]}
+        sizes="(min-width: 56rem) 30vw, 100vw"
+        class="promise__img"
+        pictureAttributes={{ class: 'promise__pic' }}
+      />
+      <Content />
+    </div>
   </section>
+
+  <section class="container section" aria-labelledby="uslugi-title">
+    <div class="section__head">
+      <h2 id="uslugi-title">Co robimy</h2>
+      <a href="/cennik/">Pełny cennik orientacyjny</a>
+    </div>
+    <div class="services">
+      {services.map((s) => <ServiceCard service={s} variant="row" />)}
+    </div>
+  </section>
+
+  {
+    featured.length > 0 && (
+      <section class="container section" aria-labelledby="realizacje-title">
+        <div class="section__head">
+          <h2 id="realizacje-title">Ostatnie realizacje</h2>
+          <a href="/realizacje/">Wszystkie realizacje</a>
+        </div>
+        <div class:list={['projects', `projects--${featured.length}`]}>
+          {featured.map((p, i) => (
+            <ProjectCard
+              project={p}
+              feature={i === 0 && featured.length === 3}
+              sizes={i === 0 ? '(min-width: 56rem) 55vw, 100vw' : '(min-width: 56rem) 30vw, 100vw'}
+            />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  {
+    reviews.length > 0 && (
+      <section class="container section" aria-labelledby="opinie-title">
+        <div class="section__head">
+          <h2 id="opinie-title">Co mówią klienci</h2>
+          <a href="/opinie/">Wszystkie opinie</a>
+        </div>
+        <div class="reviews">
+          {reviews.map((r, i) => <ReviewCard review={r} large={i === 0} />)}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="container section" aria-label="Obszar działania">
+    <AreaMap />
+  </section>
+
+  <CtaBand />
 </Base>
 
 <style>
-  .placeholder {
+  .section {
+    padding-top: var(--space-8);
+  }
+  .section__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-5);
+    margin-bottom: var(--space-5);
+  }
+  .section__head h2 {
+    margin: 0;
+  }
+  .section__head a {
+    font-weight: var(--weight-bold);
+  }
+
+  /* "Remont bez niespodzianek": the contract clauses, set on graphite */
+  .promise {
+    background: var(--dark-bg);
+    color: var(--dark-ink);
     padding-block: var(--space-8);
+  }
+  .promise__body {
+    display: grid;
+    gap: var(--space-5) var(--space-7);
+    align-items: start;
+  }
+  .promise__body :global(.promise__img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .promise__body > :global(p) {
+    font-size: var(--text-lg);
+    margin: 0;
+    max-width: 52ch;
+  }
+  .promise__body > :global(h2) {
+    color: var(--dark-ink);
+    margin: var(--space-6) 0 0;
+  }
+  .promise__body > :global(ol) {
+    list-style: none;
+    counter-reset: clause;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-5);
+  }
+  .promise__body > :global(ol li) {
+    counter-increment: clause;
+    padding-top: var(--space-4);
+    border-top: 2px solid var(--dark-accent);
+    color: var(--dark-ink-muted);
+  }
+  .promise__body > :global(ol li::before) {
+    content: '§ ' counter(clause);
+    display: block;
+    margin-bottom: var(--space-3);
+    font-family: var(--font-display-stack);
+    font-size: var(--text-h2);
+    line-height: 1;
+    color: var(--dark-accent);
+  }
+  .promise__body > :global(ol strong) {
+    display: block;
+    margin-bottom: var(--space-2);
+    color: var(--dark-ink);
+    font-size: var(--text-lg);
+  }
+  .promise__body > :global(ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0 var(--space-6);
+  }
+  .promise__body > :global(ul li) {
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--dark-line);
+    color: var(--dark-ink);
+    font-weight: var(--weight-bold);
+  }
+  .promise :global(a) {
+    color: var(--dark-accent);
+  }
+
+  .services {
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .projects,
+  .reviews {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 40rem) {
+    .promise__body > :global(ul) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 56rem) {
+    .promise__body {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+    .promise__body > :global(*:not(.promise__pic, p:first-of-type)) {
+      grid-column: 1 / -1;
+    }
+    .promise__body > :global(p:first-of-type) {
+      align-self: center;
+    }
+    .promise__body > :global(ol) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .projects--3 {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      grid-template-rows: auto auto;
+    }
+    .projects--3 > :global(:first-child) {
+      grid-row: span 2;
+    }
+    .projects--2 {
+      grid-template-columns: 1fr 1fr;
+    }
+    .reviews {
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
+    }
   }
 </style>

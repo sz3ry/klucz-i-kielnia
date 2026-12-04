@@ -1,22 +1,18 @@
 ---
 import Logo from './Logo.astro';
-import { companyFallback as company } from '../lib/company-fallback';
+import { getCompany } from '../lib/company';
+import { brandParts, phoneHref } from '../lib/format';
+import { mainNav as links } from '../lib/nav';
 
-const links = [
-  { href: '/uslugi/', label: 'Usługi' },
-  { href: '/realizacje/', label: 'Realizacje' },
-  { href: '/cennik/', label: 'Cennik' },
-  { href: '/opinie/', label: 'Opinie' },
-  { href: '/poradnik/', label: 'Poradnik' },
-  { href: '/kontakt/', label: 'Kontakt' },
-];
+const company = await getCompany();
+const { name } = brandParts(company.nazwa);
 const path = Astro.url.pathname;
 const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
 ---
 
 <header class="site-header">
   <div class="container site-header__bar">
-    <a class="site-header__home" href="/" aria-label={`${company.name} — strona główna`}>
+    <a class="site-header__home" href="/" aria-label={`${name} — strona główna`}>
       <Logo />
     </a>
 
@@ -26,9 +22,9 @@ const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
       </ul>
     </nav>
 
-    <a class="call" href={company.phoneHref}>
+    <a class="call" href={phoneHref(company.telefon)}>
       <span class="call__label">Zadzwoń</span>
-      <span class="call__number">{company.phone}</span>
+      <span class="call__number">{company.telefon}</span>
     </a>
 
     <!-- CSS-only mobile menu: <details> needs no JavaScript. -->
@@ -171,6 +167,25 @@ const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
   @media (max-width: 26rem) {
     .site-header__home :global(.logo__sub) {
       display: none;
+    }
+  }
+  /* below 360 px: tighter mark, wordmark and gaps so logo + Menu stay on one row down to 320 px */
+  @media (max-width: 22.4rem) {
+    .site-header__bar {
+      gap: var(--space-3);
+    }
+    .site-header__home :global(.logo) {
+      gap: var(--space-2);
+    }
+    .site-header__home :global(.logo__mark) {
+      width: 2rem;
+      height: 2rem;
+    }
+    .site-header__home :global(.logo__word) {
+      font-size: 0.9375rem;
+    }
+    .menu__toggle {
+      padding-inline: var(--space-2);
     }
   }
 

@@ -1,0 +1,132 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import { getCompany } from '../lib/company';
+import { phoneHref } from '../lib/format';
+
+interface Props {
+  title: string;
+  lead: string;
+  image: ImageMetadata;
+  imageAlt: string;
+}
+const { title, lead, image, imageAlt } = Astro.props;
+const company = await getCompany();
+---
+
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <p class="hero__kicker">{company.adres.miasto} i okolice · od {company.rokZalozenia} roku</p>
+      <h1>{title}</h1>
+      <p class="hero__lead">{lead}</p>
+      <div class="hero__actions">
+        <a class="hero__call" href={phoneHref(company.telefon)}>
+          <span>Zadzwoń</span>
+          <strong>{company.telefon}</strong>
+        </a>
+        <a class="hero__link" href="/kontakt/#formularz">Napisz, czego dotyczy remont</a>
+      </div>
+    </div>
+    <div class="hero__media">
+      <Picture
+        src={image}
+        alt={imageAlt}
+        formats={['avif', 'webp']}
+        widths={[400, 640, 900, 1200]}
+        sizes="(min-width: 56rem) 45vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="hero__img"
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: var(--space-6) var(--space-7);
+  }
+  .hero__grid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+  .hero__kicker {
+    margin-bottom: var(--space-4);
+    font-weight: var(--weight-bold);
+    color: var(--accent-text);
+  }
+  h1 {
+    max-width: 14ch;
+    margin-bottom: var(--space-5);
+  }
+  .hero__lead {
+    font-size: var(--text-lg);
+    max-width: 40ch;
+    margin-bottom: var(--space-6);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-5);
+    align-items: center;
+  }
+  .hero__call {
+    display: inline-flex;
+    flex-direction: column;
+    padding: var(--space-3) var(--space-5);
+    background: var(--accent);
+    color: var(--on-accent);
+    border-radius: var(--radius);
+    text-decoration: none;
+    line-height: 1.3;
+  }
+  .hero__call:hover {
+    background: var(--accent-text);
+  }
+  .hero__call span {
+    font-size: var(--text-sm);
+  }
+  .hero__call strong {
+    font-size: var(--text-lg);
+    font-weight: var(--weight-heavy);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .hero__link {
+    color: var(--ink);
+    font-weight: var(--weight-bold);
+  }
+  .hero__media {
+    position: relative;
+    padding-bottom: var(--notch-size);
+  }
+  /* signature: notched-trowel teeth under the photo */
+  .hero__media::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--notch-size);
+    background: repeating-linear-gradient(
+      90deg,
+      var(--accent) 0 var(--notch-size),
+      transparent var(--notch-size) calc(2 * var(--notch-size))
+    );
+  }
+  .hero__media :global(.hero__img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius) var(--radius) 0 0;
+  }
+  @media (min-width: 56rem) {
+    .hero {
+      padding-block: var(--space-7) var(--space-8);
+    }
+    .hero__grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-7);
+    }
+  }
+</style>

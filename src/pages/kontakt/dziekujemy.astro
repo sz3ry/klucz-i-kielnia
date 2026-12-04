@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import StatusPage from '../../components/StatusPage.astro';
+import { getCompany } from '../../lib/company';
+import { phoneHref } from '../../lib/format';
+
+const company = await getCompany();
+---
+
+<Base
+  title="Dziękujemy — to demo, wiadomość nie została wysłana"
+  description="Formularz na tej stronie demonstracyjnej działa, ale nie wysyła wiadomości do żadnej firmy."
+>
+  <StatusPage
+    title="Dziękujemy — to demo, wiadomość nie została wysłana"
+    lead="Tu skończyłaby się prawdziwa wysyłka. Ta firma jest fikcyjna, więc nikt nie odczyta Twojej wiadomości ani nie zapisze danych."
+  >
+    <p>W prawdziwej wersji strony w tym miejscu klient przeczytałby, że oddzwonimy tego samego dnia roboczego.</p>
+    <div class="status__actions">
+      <a class="status__primary" href="/kontakt/#formularz">Wróć do formularza</a>
+      <a href="/">Strona główna</a>
+      <a href={phoneHref(company.telefon)}>{company.telefon}</a>
+    </div>
+  </StatusPage>
+</Base>

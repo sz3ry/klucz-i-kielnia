@@ -1,0 +1,190 @@
+---
+/**
+ * Service area as a static inline SVG: the radius around the base city, the Vistula, and the towns
+ * from firma.obszar placed by real coordinates (equirectangular projection, fine at this scale).
+ * A town added in the CMS that is not in COORDS still appears in the list, just not on the drawing.
+ */
+import { getCompany } from '../lib/company';
+
+interface Props {
+  headingLevel?: 'h2' | 'h3';
+}
+const { headingLevel: H = 'h2' } = Astro.props;
+const company = await getCompany();
+const { obszar, promienKm } = company;
+const base = company.adres.miasto;
+
+// [lat, lon, label side]: label sides are hand-picked so nearby towns do not overlap.
+type Side = 'l' | 'r' | 't' | 'b';
+const COORDS: Record<string, [number, number, Side?]> = {
+  Toruń: [53.0138, 18.5984],
+  Lubicz: [53.0335, 18.7553, 'r'],
+  Złotoria: [53.0647, 18.6939, 't'],
+  Obrowo: [52.9925, 18.8686, 'r'],
+  'Wielka Nieszawka': [52.9952, 18.5095, 'l'],
+  Chełmża: [53.1847, 18.6045, 'r'],
+  Ciechocinek: [52.8794, 18.7947, 'r'],
+  'Aleksandrów Kujawski': [52.8766, 18.6943, 'l'],
+  Bydgoszcz: [53.1235, 18.0084],
+  Grudziądz: [53.4837, 18.7536],
+  Inowrocław: [52.7989, 18.2617],
+  'Golub-Dobrzyń': [53.1167, 19.05],
+  Lipno: [52.8443, 19.1786],
+  'Solec Kujawski': [53.0838, 18.2283, 'l'],
+  'Kowalewo Pomorskie': [53.1543, 18.8999],
+};
+// Vistula, south-east to west, through the base city.
+const RIVER: [number, number][] = [
+  [52.82, 18.93],
+  [52.86, 18.86],
+  [52.9, 18.77],
+  [52.96, 18.7],
+  [53.0, 18.64],
+  [53.008, 18.59],
+  [53.0, 18.53],
+  [53.01, 18.44],
+  [53.05, 18.33],
+  [53.09, 18.2],
+];
+
+const SIZE = 400;
+const C = SIZE / 2;
+const R = 180; // px for promienKm
+const center = COORDS[base] ?? COORDS['Toruń'];
+const scale = R / promienKm; // px per km
+const KM_LAT = 111.2;
+const KM_LON = 111.32 * Math.cos((center[0] * Math.PI) / 180);
+const project = ([lat, lon]: [number, number, Side?] | [number, number]) => ({
+  x: +(C + (lon - center[1]) * KM_LON * scale).toFixed(1),
+  y: +(C - (lat - center[0]) * KM_LAT * scale).toFixed(1),
+});
+
+const placed = obszar
+  .filter((t) => t !== base && COORDS[t])
+  .map((t) => ({ name: t, side: COORDS[t][2] ?? 'r', ...project(COORDS[t]) }))
+  .filter((p) => Math.hypot(p.x - C, p.y - C) < C - 10);
+const river = RIVER.map(project)
+  .map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`)
+  .join(' ');
+const LABEL = {
+  r: { dx: 8, dy: 4, anchor: 'start' },
+  l: { dx: -8, dy: 4, anchor: 'end' },
+  t: { dx: 0, dy: -9, anchor: 'middle' },
+  b: { dx: 0, dy: 17, anchor: 'middle' },
+} as const;
+const label = `Mapa schematyczna: ${base} w środku, okrąg o promieniu ${promienKm} km, rzeka Wisła i miejscowości: ${obszar.join(', ')}.`;
+---
+
+<div class="area">
+  <svg class="area__map" viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={label}>
+    <circle cx={C} cy={C} r={R} class="area__zone"></circle>
+    <circle cx={C} cy={C} r={R / 2} class="area__ring"></circle>
+    <path d={river} class="area__river"></path>
+    <text x={C - R + 6} y={C + 34} class="area__river-label">Wisła</text>
+    <text x={C + 6} y={C - R - 8} class="area__scale">{promienKm} km</text>
+    <line x1={C} y1={C} x2={C} y2={C - R} class="area__radius"></line>
+    {
+      placed.map((p) => (
+        <g>
+          <circle cx={p.x} cy={p.y} r="4" class="area__dot" />
+          <text x={p.x + LABEL[p.side].dx} y={p.y + LABEL[p.side].dy} text-anchor={LABEL[p.side].anchor} class="area__town">
+            {p.name}
+          </text>
+        </g>
+      ))
+    }
+    <rect x={C - 7} y={C - 7} width="14" height="14" class="area__base"></rect>
+    <text x={C - 10} y={C - 12} text-anchor="end" class="area__base-label">{base}</text>
+  </svg>
+
+  <div class="area__text">
+    <H>Gdzie pracujemy</H>
+    <p>
+      {base} i miejscowości do <strong>{promienKm} km</strong> od miasta. Dojazd i oględziny w tym promieniu są w cenie.
+    </p>
+    <ul class="area__list">
+      {obszar.map((t) => <li>{t}</li>)}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .area {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+  .area__map {
+    width: 100%;
+    max-width: 28rem;
+    font-family: var(--font-body-stack);
+  }
+  .area__zone {
+    fill: var(--surface);
+    stroke: var(--ink);
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+  }
+  .area__ring {
+    fill: none;
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+  .area__radius {
+    stroke: var(--ink-muted);
+    stroke-width: 1;
+  }
+  .area__river {
+    fill: none;
+    stroke: var(--ink-muted);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.35;
+  }
+  .area__river-label {
+    fill: var(--ink-muted);
+    font-size: 12px;
+    font-style: italic;
+  }
+  .area__scale {
+    fill: var(--ink-muted);
+    font-size: 12px;
+  }
+  .area__dot {
+    fill: var(--ink);
+  }
+  .area__town {
+    fill: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .area__base {
+    fill: var(--accent);
+  }
+  .area__base-label {
+    fill: var(--accent-text);
+    font-size: 15px;
+    font-weight: 800;
+  }
+  .area__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .area__list li {
+    padding: var(--space-1) var(--space-3);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+  }
+  @media (min-width: 48rem) {
+    .area {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+</style>

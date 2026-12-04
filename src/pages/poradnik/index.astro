@@ -1,0 +1,106 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCompany } from '../../lib/company';
+import { brandParts, formatDate, isoDate } from '../../lib/format';
+
+const company = await getCompany();
+const posts = (await getCollection('poradnik')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
+const crumbs = [
+  { name: 'Strona główna', path: '/' },
+  { name: 'Poradnik', path: '/poradnik/' },
+];
+---
+
+<Base
+  title={`Poradnik remontowy — ${brandParts(company.nazwa).name}`}
+  description="Ile kosztuje remont łazienki, jak przygotować mieszkanie do remontu, kiedy opłaca się pompa ciepła. Konkretne liczby z naszych kosztorysów."
+  breadcrumbs={crumbs}
+>
+  <Breadcrumbs items={crumbs} />
+  <PageIntro
+    title="Poradnik"
+    lead="Odpowiedzi na pytania, które słyszymy na oględzinach. Z liczbami z naszych kosztorysów, nie z katalogów."
+  />
+  <div class="container list">
+    {
+      posts.map((p) => (
+        <article class="post">
+          {p.data.zdjecie && (
+            <Picture
+              src={p.data.zdjecie}
+              alt={p.data.title}
+              formats={['avif', 'webp']}
+              widths={[360, 560, 760]}
+              sizes="(min-width: 48rem) 20rem, 100vw"
+              class="post__img"
+            />
+          )}
+          <div>
+            <p class="post__date">
+              <time datetime={isoDate(p.data.data)}>{formatDate(p.data.data)}</time>
+            </p>
+            <h2 class="post__title">
+              <a href={`/poradnik/${p.id}/`}>{p.data.title}</a>
+            </h2>
+            <p class="post__lead">{p.data.lead}</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  <CtaBand />
+</Base>
+
+<style>
+  .list {
+    display: grid;
+  }
+  .post {
+    position: relative;
+    display: grid;
+    gap: var(--space-4) var(--space-6);
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--ink);
+  }
+  .post :global(.post__img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .post__date {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+  .post__title {
+    font-size: var(--text-h3);
+    margin-bottom: var(--space-3);
+  }
+  .post__title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .post__title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .post:hover .post__title a {
+    color: var(--accent-text);
+    text-decoration: underline;
+  }
+  .post__lead {
+    margin: 0;
+  }
+  @media (min-width: 48rem) {
+    .post {
+      grid-template-columns: 20rem minmax(0, 1fr);
+    }
+  }
+</style>

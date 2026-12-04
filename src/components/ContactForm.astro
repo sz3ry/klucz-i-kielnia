@@ -1,0 +1,165 @@
+---
+/**
+ * Posts to the Worker (POST /api/kontakt, worker/contact.ts). HTML limits mirror the Worker's checks;
+ * "phone or e-mail" cannot be expressed in HTML, so the hint says it and the Worker enforces it.
+ */
+---
+
+<form class="form" id="formularz" method="post" action="/api/kontakt">
+  <div class="form__field">
+    <label for="f-imie">Imię <span class="form__req">(wymagane)</span></label>
+    <input id="f-imie" name="imie" type="text" autocomplete="name" required maxlength="100" />
+  </div>
+
+  <fieldset class="form__pair" aria-describedby="f-kontakt-hint">
+    <legend>Jak mamy się odezwać?</legend>
+    <p class="form__hint" id="f-kontakt-hint">Podaj telefon lub e-mail. Wystarczy jedno z nich.</p>
+    <div class="form__field">
+      <label for="f-telefon">Telefon</label>
+      <input id="f-telefon" name="telefon" type="tel" autocomplete="tel" maxlength="50" />
+    </div>
+    <div class="form__field">
+      <label for="f-email">E-mail</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" maxlength="200" />
+    </div>
+  </fieldset>
+
+  <div class="form__field">
+    <label for="f-wiadomosc">Czego dotyczy remont? <span class="form__req">(wymagane)</span></label>
+    <textarea
+      id="f-wiadomosc"
+      name="wiadomosc"
+      rows="6"
+      required
+      minlength="10"
+      maxlength="2000"
+      aria-describedby="f-wiadomosc-hint"></textarea>
+    <p class="form__hint" id="f-wiadomosc-hint">Od 10 do 2000 znaków. Napisz, co i gdzie, metraż wystarczy przybliżony.</p>
+  </div>
+
+  <!-- Honeypot: hidden from people and assistive tech; bots that fill it get a fake "thank you". -->
+  <div class="form__trap" aria-hidden="true">
+    <label for="f-firma-www">Strona firmy (nie wypełniaj)</label>
+    <input id="f-firma-www" name="firma_www" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <div class="form__consent">
+    <input id="f-zgoda" name="zgoda" type="checkbox" value="on" required />
+    <label for="f-zgoda">
+      Zgadzam się na przetwarzanie moich danych w celu odpowiedzi na tę wiadomość. <strong
+        >To strona demonstracyjna: wiadomość nie trafi do żadnej firmy.</strong
+      >
+    </label>
+  </div>
+
+  <button type="submit">Wyślij wiadomość</button>
+</form>
+
+<style>
+  .form {
+    display: grid;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    background: var(--surface);
+    border: var(--border);
+    border-top: var(--notch-size) solid var(--accent);
+    border-radius: var(--radius);
+  }
+  .form__field {
+    display: grid;
+    gap: var(--space-2);
+  }
+  label,
+  legend {
+    font-weight: var(--weight-bold);
+  }
+  .form__req {
+    font-weight: var(--weight-regular);
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+  }
+  input[type='text'],
+  input[type='tel'],
+  input[type='email'],
+  textarea {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-3);
+    font: inherit;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--ink-muted);
+    border-radius: var(--radius);
+  }
+  textarea {
+    resize: vertical;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: 0;
+  }
+  .form__pair {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    display: grid;
+    gap: var(--space-3);
+  }
+  .form__pair legend {
+    padding: 0;
+    margin-bottom: var(--space-1);
+  }
+  .form__hint {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--ink-muted);
+  }
+  .form__trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .form__consent {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+    align-items: start;
+    font-size: var(--text-sm);
+  }
+  .form__consent label {
+    font-weight: var(--weight-regular);
+  }
+  .form__consent input {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    accent-color: var(--accent);
+  }
+  button {
+    justify-self: start;
+    min-height: 2.75rem;
+    padding: var(--space-3) var(--space-6);
+    font: inherit;
+    font-weight: var(--weight-heavy);
+    color: var(--on-accent);
+    background: var(--accent);
+    border: 0;
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  button:hover {
+    background: var(--accent-text);
+  }
+  @media (min-width: 36rem) {
+    .form__pair {
+      grid-template-columns: 1fr 1fr;
+    }
+    .form__pair legend,
+    .form__pair .form__hint {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
