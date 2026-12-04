@@ -57,4 +57,33 @@ bun scripts/generate-images.ts --force    # nadpisuje
 
 ## Scenariusz pokazu
 
-TODO (zadanie 11).
+Około 10 minut. Adres: https://klucz-i-kielnia.fr-luksus.workers.dev. Przed pokazem zaloguj się
+do panelu (`/admin/`) w osobnej karcie i otwórz zakładkę Actions repozytorium.
+
+1. **Szybkość (2 min).** Chrome DevTools → Lighthouse → Mobile → strona główna. Produkcja ma
+   `noindex`, więc SEO pokaże uwagę o indeksowaniu. Pełne 100/100/100/100 pokaż na podglądzie
+   z włączonym indeksowaniem (`PUBLIC_ALLOW_INDEXING=true bun run build && bun run preview`)
+   albo w wyniku joba `lighthouse` w Actions.
+2. **Jak to działa (1 min).** Strona `/jak-zbudowana-jest-ta-strona/`: stos, przepływ edycji,
+   porównanie z WordPressem.
+3. **Edycja w panelu (3 min).** `/admin/` → Realizacje → wybierz wpis → zmień tytuł, dodaj zdjęcie
+   do galerii → Opublikuj. Albo dodaj nową realizację z polskimi znakami w tytule: slug zrobi się sam
+   (`Łazienka na Bydgoskim Przedmieściu` → `/realizacje/lazienka-na-bydgoskim-przedmiesciu/`).
+4. **Commit i build (1–2 min).** GitHub → Commits: commit z panelu. Actions → Deploy: testy,
+   wdrożenie. Od „Opublikuj” do zmiany na stronie mija około 70 s (zmierzone: testy 30 s,
+   wdrożenie 32 s). Lighthouse biegnie równolegle i nie opóźnia publikacji.
+5. **Zmiana na stronie (1 min).** Odśwież wpis: nowy tytuł, zdjęcie zoptymalizowane do AVIF/WebP
+   w kilku rozmiarach.
+6. **Dane strukturalne (2 min).** Na stronie usługi lub FAQ: Ctrl+U → skopiuj źródło →
+   [Rich Results Test](https://search.google.com/test/rich-results) → zakładka „Kod”. Wklejamy kod,
+   bo produkcja ma `noindex` i Google nie pobierze adresu. Pokaż `LocalBusiness`, `Service`,
+   `FAQPage`, `BreadcrumbList`. Dodatkowo `/llms.txt`, `/sitemap-index.xml` i `/robots.txt`.
+7. **Formularz (opcjonalnie).** `/kontakt/`: wysłanie → „Dziękujemy”. Nic nie jest zapisywane
+   ani wysyłane, to tylko pokaz obsługi formularza bez wtyczek.
+
+## Po pokazie
+
+1. Actions → „Przywróć demo” → Run workflow (albo `gh workflow run reset-demo.yml`). Treść
+   wraca do stanu ze znacznika `demo-seed`, strona wdraża się ponownie.
+2. Zmiana treści startowej (nowe zdjęcia, poprawki tekstów): zrób commit na `main`, potem
+   `git tag -f demo-seed && git push -f origin demo-seed`.
