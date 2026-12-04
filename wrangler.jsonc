@@ -2,6 +2,9 @@
   "name": "klucz-i-kielnia",
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-04",
+  "vars": {
+    "ALLOWED_DOMAINS": "klucz-i-kielnia.fr-luksus.workers.dev"
+  },
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
