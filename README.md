@@ -1,12 +1,12 @@
 # Klucz i Kielnia (demo)
 
-Demonstracyjna strona fikcyjnej firmy remontowej „Klucz i Kielnia” z panelem edycji treści (Decap CMS
+Demonstracyjna strona fikcyjnej firmy remontowej „Klucz i Kielnia” z panelem edycji treści (Sveltia CMS
 logujący się przez GitHub). Strona jest publiczna, ale nieindeksowana (`noindex, nofollow`).
 
 ## Stack
 
 - Astro 7 (strona statyczna), treści w `src/content` (Markdown/JSON)
-- Decap CMS pod `/admin/`, logowanie przez GitHub OAuth
+- Sveltia CMS pod `/admin/`, logowanie przez GitHub OAuth
 - jeden Cloudflare Worker (`worker/`) serwujący zasoby statyczne oraz endpointy OAuth (`/auth`, `/callback`)
 - Bun, testy `bun test`, CI w GitHub Actions, Lighthouse CI
 
