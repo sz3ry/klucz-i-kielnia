@@ -1,43 +1,60 @@
-# Astro Starter Kit: Minimal
+# Klucz i Kielnia (demo)
+
+Demonstracyjna strona fikcyjnej firmy remontowej „Klucz i Kielnia” z panelem edycji treści (Decap CMS
+logujący się przez GitHub). Strona jest publiczna, ale nieindeksowana (`noindex, nofollow`).
+
+## Stack
+
+- Astro 7 (strona statyczna), treści w `src/content` (Markdown/JSON)
+- Decap CMS pod `/admin/`, logowanie przez GitHub OAuth
+- jeden Cloudflare Worker (`worker/`) serwujący zasoby statyczne oraz endpointy OAuth (`/auth`, `/callback`)
+- Bun, testy `bun test`, CI w GitHub Actions, Lighthouse CI
+
+## Lokalnie
 
 ```sh
-bun create astro@latest -- --template minimal
+bun install
+bun run dev        # serwer deweloperski
+bun run test       # testy jednostkowe
+bun run test:dist  # buduje dist/ i dist-indexed/ i sprawdza wynik
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+W CI build wymaga zmiennej `SITE_URL` (lokalnie: `SITE_URL=https://example.workers.dev CI=true bun run build`).
 
-## 🚀 Project Structure
+## Uruchomienie
 
-Inside of your Astro project, you'll see the following folders and files:
+Kroki jednorazowe, wykonywane ręcznie:
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+1. Cloudflare: Dashboard → API Tokens → szablon „Edit Cloudflare Workers”. Zapisz sekrety repo:
+   `gh secret set CLOUDFLARE_API_TOKEN` i `gh secret set CLOUDFLARE_ACCOUNT_ID`.
+2. Odczytaj subdomenę workers.dev konta i ustaw zmienną repo:
+   `gh variable set SITE_URL --body https://klucz-i-kielnia.<subdomena>.workers.dev`.
+3. GitHub → Settings → Developer settings → OAuth Apps → nowa aplikacja: homepage = `SITE_URL`,
+   callback = `<SITE_URL>/callback`.
+4. Sekrety Workera: `bunx wrangler secret put GITHUB_CLIENT_ID` oraz `bunx wrangler secret put GITHUB_CLIENT_SECRET`.
+   W `wrangler.jsonc` ustaw `ALLOWED_DOMAINS` na host workers.dev (w `vars`).
+5. Wdrożenie: `gh workflow run deploy.yml` (potem każdy push na `main` wdraża automatycznie).
+6. Znacznik treści demo: `git tag demo-seed && git push origin demo-seed`.
+
+Workflow `deploy.yml`: testy, Lighthouse (performance ≥ 0.95, pozostałe kategorie = 1), potem
+`wrangler deploy`.
+
+## Przywróć demo
+
+Workflow „Przywróć demo” (`reset-demo.yml`, ręczne uruchomienie: Actions → Przywróć demo → Run workflow
+albo `gh workflow run reset-demo.yml`) przywraca `src/content` i `src/assets` ze znacznika `demo-seed`,
+commituje zmiany (`chore: reset demo content`) na `main` i wdraża stronę ponownie.
+
+## Obrazy
+
+Zdjęcia demo generuje `scripts/generate-images.ts` przez OpenRouter:
+
+```sh
+export OPENROUTER_API_KEY=...
+bun scripts/generate-images.ts            # pomija istniejące pliki
+bun scripts/generate-images.ts --force    # nadpisuje
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Scenariusz pokazu
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+TODO (zadanie 11).

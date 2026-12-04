@@ -1,0 +1,43 @@
+name: Przywróć demo
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# No concurrency here: deploy.yml owns the `deploy` group. Declaring it on both caller and
+# called workflow makes the called one cancel itself (same group, cancel-in-progress).
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.push.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          fetch-tags: true
+      - name: Restore seed content
+        run: git checkout demo-seed -- src/content src/assets
+      - name: Commit and push if changed
+        id: push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A src/content src/assets
+          if git diff --cached --quiet; then
+            echo "Nothing to reset"
+          else
+            git commit -m "chore: reset demo content"
+            git push origin HEAD:main
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: reset
+    uses: ./.github/workflows/deploy.yml
+    with:
+      ref: ${{ needs.reset.outputs.sha }}
+    secrets: inherit
