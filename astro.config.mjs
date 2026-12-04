@@ -3,8 +3,9 @@ import { defineConfig, fontProviders } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { injectSiteUrl, resolveSiteUrl } from './src/lib/cms-base-url.ts';
 
-const site = process.env.SITE_URL ?? 'http://localhost:4321';
+const site = resolveSiteUrl(process.env);
 
 // Podmienia __SITE_URL__ w admin/config.yml w faktycznym katalogu wyjściowym (dist/ lub --outDir).
 const cmsSiteUrl = () => ({
@@ -12,8 +13,7 @@ const cmsSiteUrl = () => ({
   hooks: {
     'astro:build:done': async ({ dir }) => {
       const file = fileURLToPath(new URL('admin/config.yml', dir));
-      const yml = await readFile(file, 'utf8');
-      await writeFile(file, yml.replaceAll('__SITE_URL__', site.replace(/\/$/, '')));
+      await writeFile(file, injectSiteUrl(await readFile(file, 'utf8'), site));
     },
   },
 });

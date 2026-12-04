@@ -55,7 +55,7 @@ collections:
         fields:
           - { name: title, label: Tytuł w Google, widget: string, required: false, hint: 'Do ok. 60 znaków.' }
           - { name: description, label: Opis w Google, widget: text, required: false, hint: 'Do ok. 155 znaków.' }
-      - { name: body, label: Pełny opis, widget: markdown, required: false }
+      - { name: body, label: Pełny opis, widget: markdown, required: false, editor_components: [] }
 
   - name: realizacje
     label: Realizacje
@@ -182,7 +182,7 @@ collections:
           - { name: title, label: Tytuł strony, widget: string }
           - { name: lead, label: Zdanie otwierające, widget: text }
           - *seo
-          - { name: body, label: Treść, widget: markdown, required: false }
+          - { name: body, label: Treść, widget: markdown, required: false, editor_components: [] }
       - name: cennik
         label: Cennik
         file: src/content/strony/cennik.md
@@ -202,7 +202,7 @@ collections:
               - { name: cena, label: Cena, widget: string, hint: 'Np. „od 120 zł”.' }
               - { name: jednostka, label: Jednostka, widget: string, required: false, hint: 'Np. „za m²”.' }
               - { name: uwagi, label: Uwagi, widget: string, required: false }
-          - { name: body, label: Treść, widget: markdown, required: false }
+          - { name: body, label: Treść, widget: markdown, required: false, editor_components: [] }
       - name: kontakt
         label: Kontakt
         file: src/content/strony/kontakt.md
