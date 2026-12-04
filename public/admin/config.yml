@@ -1,0 +1,253 @@
+# Panel Sveltia CMS. Placeholder adresu strony jest podmieniany w buildzie (astro.config.mjs, hook astro:build:done).
+# Test spójności z schematami Astro: tests/unit/content/cms-config.test.ts
+
+backend:
+  name: github
+  repo: sz3ry/klucz-i-kielnia
+  branch: main
+  base_url: __SITE_URL__
+  auth_scope: public_repo
+
+locale: pl
+site_url: __SITE_URL__
+display_url: __SITE_URL__
+logo_url: /favicon.svg
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+media_folder: src/assets/uploads
+
+collections:
+  - name: uslugi
+    label: Usługi
+    label_singular: usługę
+    folder: src/content/uslugi
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: title
+    summary: '{{title}}'
+    sortable_fields:
+      fields: [kolejnosc, title]
+      default: { field: kolejnosc, direction: Ascending }
+    # Zdjęcia usług leżą w src/assets/uslugi; w pliku zapisuje się ścieżka względem wpisu.
+    media_folder: /src/assets/uslugi
+    public_folder: ../../assets/uslugi
+    fields:
+      - { name: title, label: Nazwa usługi, widget: string }
+      - name: lead
+        label: Krótki opis
+        widget: text
+        hint: Jedno lub dwa zdania, do 200 znaków. Widać je na liście usług.
+        pattern: ['^[\s\S]{1,200}$', 'Maksymalnie 200 znaków']
+      - { name: cenaOd, label: Cena od (zł), widget: number, value_type: int, min: 0, required: false, hint: 'Zostaw puste, jeśli cena jest ustalana indywidualnie.' }
+      - { name: kolejnosc, label: Kolejność na liście, widget: number, value_type: int, default: 10, hint: 'Mniejsza liczba = wyżej na liście.' }
+      - { name: zdjecie, label: Zdjęcie, widget: image, required: false }
+      - &seo
+        name: seo
+        label: Wyszukiwarki (SEO)
+        widget: object
+        required: false
+        collapsed: true
+        hint: Opcjonalne. Jeśli zostawisz puste, strona użyje zwykłego tytułu i opisu.
+        fields:
+          - { name: title, label: Tytuł w Google, widget: string, required: false, hint: 'Do ok. 60 znaków.' }
+          - { name: description, label: Opis w Google, widget: text, required: false, hint: 'Do ok. 155 znaków.' }
+      - { name: body, label: Pełny opis, widget: markdown, required: false }
+
+  - name: realizacje
+    label: Realizacje
+    label_singular: realizację
+    folder: src/content/realizacje
+    extension: md
+    format: frontmatter
+    create: true
+    path: '{{slug}}/index'
+    identifier_field: title
+    summary: '{{title}} – {{miejscowosc}}'
+    sortable_fields:
+      fields: [data, title]
+      default: { field: data, direction: Descending }
+    # Zdjęcia trafiają do folderu wpisu; w pliku zapisuje się sama nazwa pliku.
+    media_folder: ''
+    public_folder: ''
+    fields:
+      - { name: title, label: Nazwa realizacji, widget: string }
+      - { name: data, label: Data zakończenia, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false }
+      - { name: miejscowosc, label: Miejscowość, widget: string }
+      - { name: usluga, label: Rodzaj usługi, widget: relation, collection: uslugi, search_fields: [title], value_field: '{{slug}}', display_fields: [title] }
+      - { name: czasTrwaniaDni, label: Czas realizacji (dni), widget: number, value_type: int, min: 1 }
+      - { name: budzetOrientacyjny, label: Orientacyjny budżet, widget: string, required: false, hint: 'Np. „ok. 25 000 zł”. Zostaw puste, jeśli nie chcesz podawać.' }
+      - { name: zdjecieGlowne, label: Zdjęcie główne, widget: image }
+      - name: galeria
+        label: Galeria zdjęć
+        label_singular: zdjęcie
+        widget: list
+        required: false
+        default: []
+        summary: '{{fields.podpis}}'
+        fields:
+          - { name: zdjecie, label: Zdjęcie, widget: image }
+          - { name: podpis, label: Podpis pod zdjęciem, widget: string, required: false }
+      - { name: wyrozniona, label: Pokaż na stronie głównej, widget: boolean, default: false, required: false }
+      - *seo
+      - { name: body, label: Opis realizacji, widget: markdown, required: false }
+
+  - name: opinie
+    label: Opinie klientów
+    label_singular: opinię
+    folder: src/content/opinie
+    extension: yml
+    format: yml
+    create: true
+    slug: '{{autor}}-{{miejscowosc}}-{{year}}-{{month}}'
+    identifier_field: autor
+    summary: '{{autor}} – {{miejscowosc}} ({{ocena}}/5)'
+    sortable_fields:
+      fields: [data, autor]
+      default: { field: data, direction: Descending }
+    fields:
+      - { name: autor, label: Imię i nazwisko klienta, widget: string }
+      - { name: miejscowosc, label: Miejscowość, widget: string }
+      - { name: ocena, label: Ocena (1–5 gwiazdek), widget: number, value_type: int, min: 1, max: 5, default: 5 }
+      - { name: data, label: Data opinii, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false }
+      - name: tresc
+        label: Treść opinii
+        widget: text
+        hint: Do 800 znaków.
+        pattern: ['^[\s\S]{1,800}$', 'Maksymalnie 800 znaków']
+      - { name: usluga, label: Dotyczy usługi, widget: relation, collection: uslugi, search_fields: [title], value_field: '{{slug}}', display_fields: [title], required: false }
+
+  - name: faq
+    label: Pytania i odpowiedzi
+    label_singular: pytanie
+    folder: src/content/faq
+    extension: yml
+    format: yml
+    create: true
+    slug: '{{pytanie}}'
+    identifier_field: pytanie
+    summary: '{{pytanie}}'
+    sortable_fields:
+      fields: [kolejnosc, pytanie]
+      default: { field: kolejnosc, direction: Ascending }
+    fields:
+      - { name: pytanie, label: Pytanie, widget: string }
+      - { name: odpowiedz, label: Odpowiedź, widget: markdown, minimal: true }
+      - name: kategoria
+        label: Temat
+        widget: select
+        default: ogolne
+        options:
+          - { label: Ogólne, value: ogolne }
+          - { label: Ceny, value: ceny }
+          - { label: Terminy, value: terminy }
+          - { label: Gwarancja, value: gwarancja }
+      - { name: kolejnosc, label: Kolejność na liście, widget: number, value_type: int, default: 10, hint: 'Mniejsza liczba = wyżej na liście.' }
+
+  - name: poradnik
+    label: Poradnik
+    label_singular: artykuł
+    folder: src/content/poradnik
+    extension: md
+    format: frontmatter
+    create: true
+    path: '{{slug}}/index'
+    identifier_field: title
+    summary: '{{title}}'
+    sortable_fields:
+      fields: [data, title]
+      default: { field: data, direction: Descending }
+    media_folder: ''
+    public_folder: ''
+    fields:
+      - { name: title, label: Tytuł artykułu, widget: string }
+      - { name: data, label: Data publikacji, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false }
+      - { name: lead, label: Krótkie wprowadzenie, widget: text, hint: 'Widać je na liście artykułów.' }
+      - { name: zdjecie, label: Zdjęcie, widget: image, required: false }
+      - *seo
+      - { name: body, label: Treść artykułu, widget: markdown, required: false }
+
+  - name: strony
+    label: Strony
+    delete: false
+    files:
+      - name: glowna
+        label: Strona główna
+        file: src/content/strony/glowna.md
+        format: frontmatter
+        fields: &strona_fields
+          - { name: title, label: Tytuł strony, widget: string }
+          - { name: lead, label: Zdanie otwierające, widget: text }
+          - *seo
+          - { name: body, label: Treść, widget: markdown, required: false }
+      - name: cennik
+        label: Cennik
+        file: src/content/strony/cennik.md
+        format: frontmatter
+        fields:
+          - { name: title, label: Tytuł strony, widget: string }
+          - { name: lead, label: Zdanie otwierające, widget: text }
+          - *seo
+          - name: pozycje
+            label: Pozycje cennika
+            label_singular: pozycję
+            widget: list
+            required: false
+            summary: '{{fields.nazwa}} – {{fields.cena}}'
+            fields:
+              - { name: nazwa, label: Nazwa usługi, widget: string }
+              - { name: cena, label: Cena, widget: string, hint: 'Np. „od 120 zł”.' }
+              - { name: jednostka, label: Jednostka, widget: string, required: false, hint: 'Np. „za m²”.' }
+              - { name: uwagi, label: Uwagi, widget: string, required: false }
+          - { name: body, label: Treść, widget: markdown, required: false }
+      - name: kontakt
+        label: Kontakt
+        file: src/content/strony/kontakt.md
+        format: frontmatter
+        fields: *strona_fields
+      - name: jak-zbudowana
+        label: Jak zbudowana jest ta strona
+        file: src/content/strony/jak-zbudowana.md
+        format: frontmatter
+        fields: *strona_fields
+
+  - name: ustawienia
+    label: Ustawienia firmy
+    delete: false
+    files:
+      - name: firma
+        label: Dane firmy
+        file: src/content/ustawienia/firma.yml
+        format: yml
+        fields:
+          - { name: nazwa, label: Nazwa firmy, widget: string }
+          - { name: haslo, label: Hasło reklamowe, widget: string }
+          - name: adres
+            label: Adres
+            widget: object
+            fields:
+              - { name: ulica, label: Ulica i numer, widget: string }
+              - { name: kod, label: Kod pocztowy, widget: string }
+              - { name: miasto, label: Miasto, widget: string }
+          - { name: telefon, label: Telefon, widget: string }
+          - { name: email, label: Adres e-mail, widget: string }
+          - { name: nip, label: NIP, widget: string }
+          - name: godziny
+            label: Godziny pracy
+            label_singular: przedział godzin
+            widget: list
+            summary: '{{fields.dni}} {{fields.od}}–{{fields.do}}'
+            fields:
+              - { name: dni, label: Dni, widget: string, hint: 'Np. „Pon–Pt”.' }
+              - { name: od, label: Od godziny, widget: string, hint: 'Np. „7:00”.' }
+              - { name: do, label: Do godziny, widget: string, hint: 'Np. „17:00”.' }
+          - name: obszar
+            label: Miejscowości, w których pracujemy
+            label_singular: miejscowość
+            widget: list
+            field: { name: miejscowosc, label: Miejscowość, widget: string }
+          - { name: promienKm, label: Zasięg działania (km), widget: number, value_type: int, min: 0 }
+          - { name: rokZalozenia, label: Rok założenia firmy, widget: number, value_type: int, min: 1900 }
