@@ -22,18 +22,6 @@ export type SchemaCtx = {
 const blank = <T extends ZodType>(schema: T) =>
   z.preprocess((v) => (v === '' || v === null ? undefined : v), schema.optional());
 
-/**
- * An image the editor picked from the media library. A remote URL would pass Astro's image() but
- * fail the build later (MissingImageDimension), so reject it here with a message the editor reads.
- */
-const localImage = (ctx: SchemaCtx) =>
-  z
-    .string()
-    .refine((v) => !/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(v), {
-      message: 'Zdjęcie musi być plikiem wybranym z biblioteki mediów, nie linkiem do innej strony.',
-    })
-    .pipe(ctx.image());
-
 const ref = (ctx: SchemaCtx, collection: string): ZodType =>
   ctx.reference ? ctx.reference(collection) : z.string();
 
@@ -47,7 +35,7 @@ export const uslugaSchema = (ctx: SchemaCtx) =>
     lead: z.string().max(200),
     cenaOd: blank(z.coerce.number()),
     kolejnosc: z.coerce.number(),
-    zdjecie: blank(localImage(ctx)),
+    zdjecie: blank(ctx.image()),
     seo,
   });
 
@@ -59,9 +47,9 @@ export const realizacjaSchema = (ctx: SchemaCtx) =>
     usluga: ref(ctx, 'uslugi'),
     czasTrwaniaDni: z.coerce.number(),
     budzetOrientacyjny: blank(z.string()),
-    zdjecieGlowne: localImage(ctx),
+    zdjecieGlowne: ctx.image(),
     galeria: z
-      .array(z.object({ zdjecie: localImage(ctx), podpis: blank(z.string()) }))
+      .array(z.object({ zdjecie: ctx.image(), podpis: blank(z.string()) }))
       .default([]),
     wyrozniona: z.boolean().default(false),
     seo,
@@ -90,7 +78,7 @@ export const poradnikSchema = (ctx: SchemaCtx) =>
     title: z.string(),
     data: z.coerce.date(),
     lead: z.string(),
-    zdjecie: blank(localImage(ctx)),
+    zdjecie: blank(ctx.image()),
     seo,
   });
 
