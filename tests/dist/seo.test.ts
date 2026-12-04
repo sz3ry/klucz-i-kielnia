@@ -91,9 +91,17 @@ describe('sitemap', () => {
 });
 
 describe('indexing control', () => {
-  test('dist/_headers exists only in non-indexed build', () => {
-    expect(readFileSync('dist/_headers', 'utf8')).toBe('/*\n  X-Robots-Tag: noindex, nofollow\n');
-    expect(existsSync('dist-indexed/_headers')).toBe(false);
+  test('X-Robots-Tag header only in non-indexed build', () => {
+    expect(readFileSync('dist/_headers', 'utf8')).toContain('/*\n  X-Robots-Tag: noindex, nofollow\n');
+    expect(readFileSync('dist-indexed/_headers', 'utf8')).not.toContain('X-Robots-Tag');
+  });
+
+  test('fingerprinted /_astro/* assets are cached as immutable in both builds', () => {
+    for (const dist of ['dist', 'dist-indexed']) {
+      expect(readFileSync(`${dist}/_headers`, 'utf8')).toContain(
+        '/_astro/*\n  Cache-Control: public, max-age=31536000, immutable\n',
+      );
+    }
   });
 
   test('robots.txt disallows everything in non-indexed build and allows in indexed build', () => {

@@ -18,14 +18,19 @@ const cmsSiteUrl = () => ({
   },
 });
 
-// Gdy indeksowanie jest wyłączone, każda odpowiedź dostaje X-Robots-Tag (Cloudflare czyta _headers z katalogu assets).
+// Cloudflare czyta _headers z katalogu assets. Bez reguły dla /_astro/* Workers serwuje pliki
+// z `max-age=0, must-revalidate`, więc przy każdym przejściu między stronami przeglądarka
+// rewaliduje fonty, na chwilę pokazuje czcionkę zastępczą i menu przeskakuje. Nazwy plików
+// w /_astro/ mają hash treści, więc można je cache'ować na stałe.
+// Gdy indeksowanie jest wyłączone, każda odpowiedź dostaje też X-Robots-Tag.
 // import.meta.env nie istnieje w tym pliku, stąd process.env (to samo źródło co PUBLIC_ALLOW_INDEXING w src/lib/indexing.ts).
-const noindexHeaders = () => ({
-  name: 'noindex-headers',
+const assetHeaders = () => ({
+  name: 'asset-headers',
   hooks: {
     'astro:build:done': async ({ dir }) => {
-      if (process.env.PUBLIC_ALLOW_INDEXING === 'true') return;
-      await writeFile(fileURLToPath(new URL('_headers', dir)), '/*\n  X-Robots-Tag: noindex, nofollow\n');
+      let headers = '/_astro/*\n  Cache-Control: public, max-age=31536000, immutable\n';
+      if (process.env.PUBLIC_ALLOW_INDEXING !== 'true') headers += '/*\n  X-Robots-Tag: noindex, nofollow\n';
+      await writeFile(fileURLToPath(new URL('_headers', dir)), headers);
     },
   },
 });
@@ -48,7 +53,7 @@ export default defineConfig({
     // Form result pages are not landing pages: keep them out of the sitemap.
     sitemap({ filter: (page) => !/\/kontakt\/(dziekujemy|blad)\/$/.test(page) }),
     cmsSiteUrl(),
-    noindexHeaders(),
+    assetHeaders(),
   ],
   fonts: [
     {
