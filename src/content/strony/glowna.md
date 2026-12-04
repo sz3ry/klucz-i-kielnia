@@ -1,5 +1,5 @@
 ---
-title: Remont bez niespodzianek
+title: Remont bez trudności
 lead: Łazienki, hydraulika, elektryka i pompy ciepła w Toruniu i do 40 km od miasta. Cenę i termin wpisujemy do umowy, a po każdym dniu pracy wysyłamy Ci zdjęcia z budowy.
 seo:
   title: Klucz i Kielnia — remonty i instalacje w Toruniu od 2009 roku
