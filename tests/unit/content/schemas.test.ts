@@ -23,6 +23,20 @@ describe('content schemas', () => {
     expect(data.data).toBeInstanceOf(Date);
   });
 
+  test('image fields reject a remote URL with a message the editor understands', () => {
+    const front = parse(fx('realizacja-sveltia.md').split('---')[1]);
+    for (const data of [
+      { ...front, zdjecieGlowne: 'https://picsum.photos/id/308/1920/1280.webp' },
+      { ...front, galeria: [{ zdjecie: '//cdn.example/x.jpg' }] },
+    ]) {
+      const r = realizacjaSchema(ctx).safeParse(data);
+      expect(r.success).toBe(false);
+      expect(JSON.stringify(r.error?.issues)).toContain('z biblioteki mediów');
+    }
+    const usl = uslugaSchema(ctx).safeParse({ title: 'T', lead: 'L', kolejnosc: 1, zdjecie: 'http://x/y.jpg' });
+    expect(JSON.stringify(usl.error?.issues)).toContain('z biblioteki mediów');
+  });
+
   const opinia = { autor: 'Anna K.', miejscowosc: 'Toruń', ocena: 5, data: '2026-10-01', tresc: 'Super.' };
   test('opinia with ocena 6 fails', () => {
     expect(() => opiniaSchema(ctx).parse({ ...opinia, ocena: 6 })).toThrow();

@@ -136,4 +136,20 @@ describe('Sveltia config.yml', () => {
     expect(c.media_folder).toBe('/src/assets/uslugi');
     expect(c.public_folder).toBe('../../assets/uslugi');
   });
+
+  test('image widgets do not offer "insert from URL" (remote images break the Astro build)', () => {
+    const images: any[] = [];
+    const walk = (fields: any[] = []) => {
+      for (const f of fields) {
+        if (f.widget === 'image') images.push(f);
+        walk(f.fields);
+      }
+    };
+    for (const c of config.collections) {
+      walk(c.fields);
+      for (const file of c.files ?? []) walk(file.fields);
+    }
+    expect(images.length).toBeGreaterThanOrEqual(4);
+    for (const f of images) expect({ name: f.name, choose_url: f.choose_url }).toEqual({ name: f.name, choose_url: false });
+  });
 });

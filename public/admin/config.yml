@@ -44,7 +44,7 @@ collections:
         pattern: ['^[\s\S]{1,200}$', 'Maksymalnie 200 znaków']
       - { name: cenaOd, label: Cena od (zł), widget: number, value_type: int, min: 0, required: false, hint: 'Zostaw puste, jeśli cena jest ustalana indywidualnie.' }
       - { name: kolejnosc, label: Kolejność na liście, widget: number, value_type: int, default: 10, hint: 'Mniejsza liczba = wyżej na liście.' }
-      - { name: zdjecie, label: Zdjęcie, widget: image, required: false }
+      - { name: zdjecie, label: Zdjęcie, widget: image, required: false, choose_url: false }
       - &seo
         name: seo
         label: Wyszukiwarki (SEO)
@@ -80,7 +80,7 @@ collections:
       - { name: usluga, label: Rodzaj usługi, widget: relation, collection: uslugi, search_fields: [title], value_field: '{{slug}}', display_fields: [title] }
       - { name: czasTrwaniaDni, label: Czas realizacji (dni), widget: number, value_type: int, min: 1 }
       - { name: budzetOrientacyjny, label: Orientacyjny budżet, widget: string, required: false, hint: 'Np. „ok. 25 000 zł”. Zostaw puste, jeśli nie chcesz podawać.' }
-      - { name: zdjecieGlowne, label: Zdjęcie główne, widget: image }
+      - { name: zdjecieGlowne, label: Zdjęcie główne, widget: image, choose_url: false }
       - name: galeria
         label: Galeria zdjęć
         label_singular: zdjęcie
@@ -89,7 +89,7 @@ collections:
         default: []
         summary: '{{fields.podpis}}'
         fields:
-          - { name: zdjecie, label: Zdjęcie, widget: image }
+          - { name: zdjecie, label: Zdjęcie, widget: image, choose_url: false }
           - { name: podpis, label: Podpis pod zdjęciem, widget: string, required: false }
       - { name: wyrozniona, label: Pokaż na stronie głównej, widget: boolean, default: false, required: false }
       - *seo
@@ -166,7 +166,7 @@ collections:
       - { name: title, label: Tytuł artykułu, widget: string }
       - { name: data, label: Data publikacji, widget: datetime, format: YYYY-MM-DD, date_format: DD.MM.YYYY, time_format: false }
       - { name: lead, label: Krótkie wprowadzenie, widget: text, hint: 'Widać je na liście artykułów.' }
-      - { name: zdjecie, label: Zdjęcie, widget: image, required: false }
+      - { name: zdjecie, label: Zdjęcie, widget: image, required: false, choose_url: false }
       - *seo
       - { name: body, label: Treść artykułu, widget: markdown, required: false }
 
