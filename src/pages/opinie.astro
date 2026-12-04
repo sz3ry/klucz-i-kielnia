@@ -1,6 +1,7 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { pageMeta } from '../lib/seo/meta';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import PageIntro from '../components/PageIntro.astro';
 import ReviewCard from '../components/ReviewCard.astro';
@@ -9,6 +10,7 @@ import { plural } from '../lib/format';
 
 const page = await getEntry('strony', 'opinie');
 if (!page) throw new Error('Missing src/content/strony/opinie.md');
+const meta = pageMeta(page.data);
 const reviews = (await getCollection('opinie')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
 const count = reviews.length;
 const average = count ? reviews.reduce((s, r) => s + r.data.ocena, 0) / count : 0;
@@ -24,8 +26,8 @@ const stats = count
 ---
 
 <Base
-  title={page.data.seo?.title ?? page.data.title}
-  description={page.data.seo?.description ?? page.data.lead}
+  title={meta.title}
+  description={meta.description}
   breadcrumbs={crumbs}
 >
   <Breadcrumbs items={crumbs} />

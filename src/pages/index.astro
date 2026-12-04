@@ -2,6 +2,9 @@
 import { getCollection, getEntry, render } from 'astro:content';
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import { pageMeta } from '../lib/seo/meta';
+import { localBusinessJsonLd } from '../lib/seo/jsonld';
+import { getCompany } from '../lib/company';
 import Hero from '../components/Hero.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
@@ -13,6 +16,9 @@ import teamImage from '../assets/zespol/marek-i-ewa.jpg';
 
 const page = await getEntry('strony', 'glowna');
 if (!page) throw new Error('Missing src/content/strony/glowna.md');
+const meta = pageMeta(page.data);
+const site = Astro.site ?? new URL(Astro.url.origin);
+const jsonLd = [localBusinessJsonLd(await getCompany(), site)];
 const { Content } = await render(page);
 
 const services = (await getCollection('uslugi')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
@@ -23,9 +29,10 @@ const reviews = (await getCollection('opinie')).sort((a, b) => b.data.data.getTi
 ---
 
 <Base
-  title={page.data.seo?.title ?? page.data.title}
-  description={page.data.seo?.description ?? page.data.lead}
+  title={meta.title}
+  description={meta.description}
   image={heroImage}
+  jsonLd={jsonLd}
 >
   <Hero
     title={page.data.title}

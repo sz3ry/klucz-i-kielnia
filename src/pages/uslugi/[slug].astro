@@ -10,6 +10,9 @@ import ProjectCard from '../../components/ProjectCard.astro';
 import ReviewCard from '../../components/ReviewCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { formatPrice } from '../../lib/format';
+import { pageMeta } from '../../lib/seo/meta';
+import { firmaId, serviceJsonLd } from '../../lib/seo/jsonld';
+import { getCompany } from '../../lib/company';
 
 export const getStaticPaths = (async () => {
   const services = await getCollection('uslugi');
@@ -17,8 +20,13 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { service } = Astro.props as { service: CollectionEntry<'uslugi'> };
-const { title, lead, cenaOd, zdjecie, seo } = service.data;
+const { title, lead, cenaOd, zdjecie } = service.data;
 const { Content } = await render(service);
+const meta = pageMeta(service.data);
+const site = Astro.site ?? new URL(Astro.url.origin);
+const jsonLd = [
+  serviceJsonLd(service.data, new URL(`/uslugi/${service.id}/`, site), firmaId(site), (await getCompany()).obszar),
+];
 
 const projects = (await getCollection('realizacje', (r) => r.data.usluga.id === service.id)).sort(
   (a, b) => b.data.data.getTime() - a.data.data.getTime(),
@@ -34,7 +42,7 @@ const crumbs = [
 ];
 ---
 
-<Base title={seo?.title ?? title} description={seo?.description ?? lead} image={zdjecie} breadcrumbs={crumbs}>
+<Base title={meta.title} description={meta.description} image={zdjecie} breadcrumbs={crumbs} jsonLd={jsonLd}>
   <Breadcrumbs items={crumbs} />
   <PageIntro title={title} lead={lead}>
     {

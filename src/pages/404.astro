@@ -4,7 +4,11 @@ import StatusPage from '../components/StatusPage.astro';
 import { mainNav } from '../lib/nav';
 ---
 
-<Base title="Nie ma takiej strony (404)" description="Strona, której szukasz, nie istnieje albo zmieniła adres.">
+<Base
+  title="Nie ma takiej strony (404)"
+  description="Strona, której szukasz, nie istnieje albo zmieniła adres."
+  noindex
+>
   <StatusPage
     title="Nie ma takiej strony"
     lead="Ta strona nie istnieje albo zmieniła adres. Może szukasz jednej z tych:"

@@ -1,12 +1,14 @@
 ---
 import { getCollection, getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import { pageMeta } from '../../lib/seo/meta';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import PageIntro from '../../components/PageIntro.astro';
 const page = await getEntry('strony', 'uslugi');
 if (!page) throw new Error('Missing src/content/strony/uslugi.md');
+const meta = pageMeta(page.data);
 const services = (await getCollection('uslugi')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const crumbs = [
   { name: 'Strona główna', path: '/' },
@@ -15,8 +17,8 @@ const crumbs = [
 ---
 
 <Base
-  title={page.data.seo?.title ?? page.data.title}
-  description={page.data.seo?.description ?? page.data.lead}
+  title={meta.title}
+  description={meta.description}
   breadcrumbs={crumbs}
 >
   <Breadcrumbs items={crumbs} />

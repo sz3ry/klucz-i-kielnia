@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { pageMeta } from '../lib/seo/meta';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import PageIntro from '../components/PageIntro.astro';
 import PriceTable from '../components/PriceTable.astro';
@@ -9,6 +10,7 @@ import CtaBand from '../components/CtaBand.astro';
 
 const page = await getEntry('strony', 'cennik');
 if (!page) throw new Error('Missing src/content/strony/cennik.md');
+const meta = pageMeta(page.data);
 const { Content } = await render(page);
 const crumbs = [
   { name: 'Strona główna', path: '/' },
@@ -17,8 +19,8 @@ const crumbs = [
 ---
 
 <Base
-  title={page.data.seo?.title ?? page.data.title}
-  description={page.data.seo?.description ?? page.data.lead}
+  title={meta.title}
+  description={meta.description}
   breadcrumbs={crumbs}
 >
   <Breadcrumbs items={crumbs} />

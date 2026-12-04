@@ -18,6 +18,18 @@ const cmsSiteUrl = () => ({
   },
 });
 
+// Gdy indeksowanie jest wyłączone, każda odpowiedź dostaje X-Robots-Tag (Cloudflare czyta _headers z katalogu assets).
+// import.meta.env nie istnieje w tym pliku, stąd process.env (to samo źródło co PUBLIC_ALLOW_INDEXING w src/lib/indexing.ts).
+const noindexHeaders = () => ({
+  name: 'noindex-headers',
+  hooks: {
+    'astro:build:done': async ({ dir }) => {
+      if (process.env.PUBLIC_ALLOW_INDEXING === 'true') return;
+      await writeFile(fileURLToPath(new URL('_headers', dir)), '/*\n  X-Robots-Tag: noindex, nofollow\n');
+    },
+  },
+});
+
 const latin =
   'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
 const latinExt =
@@ -36,6 +48,7 @@ export default defineConfig({
     // Form result pages are not landing pages: keep them out of the sitemap.
     sitemap({ filter: (page) => !/\/kontakt\/(dziekujemy|blad)\/$/.test(page) }),
     cmsSiteUrl(),
+    noindexHeaders(),
   ],
   fonts: [
     {
