@@ -50,8 +50,10 @@ jobs:
       - name: Lighthouse
         run: bunx @lhci/cli@0.15.x autorun
 
+  # Lighthouse runs alongside, not before: it takes ~2.5 min and the panel edit → live page cycle
+  # must stay near one minute. A score regression still marks the commit red in Actions.
   deploy:
-    needs: [test, lighthouse]
+    needs: test
     runs-on: ubuntu-latest
     env:
       SITE_URL: ${{ vars.SITE_URL }}

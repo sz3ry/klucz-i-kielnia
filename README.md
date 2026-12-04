@@ -36,8 +36,8 @@ Kroki jednorazowe, wykonywane ręcznie:
 5. Wdrożenie: `gh workflow run deploy.yml` (potem każdy push na `main` wdraża automatycznie).
 6. Znacznik treści demo: `git tag demo-seed && git push origin demo-seed`.
 
-Workflow `deploy.yml`: testy, Lighthouse (performance ≥ 0.95, pozostałe kategorie = 1), potem
-`wrangler deploy`.
+Workflow `deploy.yml`: testy, potem `wrangler deploy`. Równolegle Lighthouse (performance ≥ 0.95,
+pozostałe kategorie = 1): spadek wyniku oznacza commit na czerwono, ale nie wstrzymuje wdrożenia.
 
 ## Przywróć demo
 
