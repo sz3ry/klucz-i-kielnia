@@ -55,4 +55,7 @@ describe('content schemas', () => {
     expect(f.obszar).toHaveLength(8);
     expect(f.rokZalozenia).toBe(2009);
   });
+  test('firma with empty obszar fails', () => {
+    expect(() => firmaSchema(ctx).parse({ ...parse(fx('firma.yml')), obszar: [] })).toThrow();
+  });
 });

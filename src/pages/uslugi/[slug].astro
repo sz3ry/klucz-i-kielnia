@@ -46,7 +46,7 @@ const crumbs = [
     }
   </PageIntro>
 
-  <div class="container layout">
+  <div class:list={['container', 'layout', { 'layout--with-img': zdjecie }]}>
     {
       zdjecie && (
         <Picture
@@ -127,7 +127,7 @@ const crumbs = [
     }
   }
   @media (min-width: 64rem) {
-    .layout {
+    .layout--with-img {
       grid-template-columns: minmax(0, 1fr) 26rem;
     }
     .layout :global(.layout__text) {

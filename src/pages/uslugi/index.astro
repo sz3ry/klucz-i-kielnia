@@ -1,32 +1,26 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import PageIntro from '../../components/PageIntro.astro';
-import { getCompany } from '../../lib/company';
-import { brandParts } from '../../lib/format';
-
-const company = await getCompany();
+const page = await getEntry('strony', 'uslugi');
+if (!page) throw new Error('Missing src/content/strony/uslugi.md');
 const services = (await getCollection('uslugi')).sort((a, b) => a.data.kolejnosc - b.data.kolejnosc);
 const crumbs = [
   { name: 'Strona główna', path: '/' },
-  { name: 'Usługi', path: '/uslugi/' },
+  { name: page.data.title, path: '/uslugi/' },
 ];
-const city = company.adres.miasto;
 ---
 
 <Base
-  title={`Usługi remontowe i instalacyjne — ${city} | ${brandParts(company.nazwa).name}`}
-  description={`${services.map((s) => s.data.title).join(', ')}. ${city} i okolice do ${company.promienKm} km. Cena i termin w umowie.`}
+  title={page.data.seo?.title ?? page.data.title}
+  description={page.data.seo?.description ?? page.data.lead}
   breadcrumbs={crumbs}
 >
   <Breadcrumbs items={crumbs} />
-  <PageIntro
-    title="Usługi"
-    lead="Każdą robotę wyceniamy po bezpłatnych oględzinach, a cenę i termin zakończenia wpisujemy do umowy. Pracuje nasza ekipa, bez podwykonawców."
-  />
+  <PageIntro title={page.data.title} lead={page.data.lead} />
   <div class="container">
     <div class="grid">
       {services.map((s) => <ServiceCard service={s} headingLevel="h2" />)}

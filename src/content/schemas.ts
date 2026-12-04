@@ -91,7 +91,7 @@ export const firmaSchema = (_ctx: SchemaCtx) =>
     email: z.string(),
     nip: z.string(),
     godziny: z.array(z.object({ dni: z.string(), od: z.string(), do: z.string() })),
-    obszar: z.array(z.string()),
+    obszar: z.array(z.string()).min(1),
     promienKm: z.coerce.number(),
     rokZalozenia: z.coerce.number(),
   });

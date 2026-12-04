@@ -1,31 +1,26 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import PageIntro from '../components/PageIntro.astro';
 import FaqList from '../components/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { getCompany } from '../lib/company';
-import { brandParts } from '../lib/format';
-
-const company = await getCompany();
+const page = await getEntry('strony', 'faq');
+if (!page) throw new Error('Missing src/content/strony/faq.md');
 const items = await getCollection('faq');
 const crumbs = [
   { name: 'Strona główna', path: '/' },
-  { name: 'Najczęstsze pytania', path: '/faq/' },
+  { name: page.data.title, path: '/faq/' },
 ];
 ---
 
 <Base
-  title={`Najczęstsze pytania o remont — ${brandParts(company.nazwa).name}, ${company.adres.miasto}`}
-  description="Ceny, terminy, gwarancja i przebieg remontu. Krótkie odpowiedzi na pytania, które klienci zadają nam najczęściej."
+  title={page.data.seo?.title ?? page.data.title}
+  description={page.data.seo?.description ?? page.data.lead}
   breadcrumbs={crumbs}
 >
   <Breadcrumbs items={crumbs} />
-  <PageIntro
-    title="Najczęstsze pytania"
-    lead="Krótko i konkretnie: ile to kosztuje, ile trwa, co z gwarancją. Jeśli nie ma tu Twojego pytania, zadzwoń."
-  />
+  <PageIntro title={page.data.title} lead={page.data.lead} />
   <div class="container">
     <FaqList items={items} grouped />
   </div>

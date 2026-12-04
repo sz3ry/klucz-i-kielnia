@@ -14,7 +14,7 @@ export function phoneHref(telefon: string): string {
 
 /** 18000 → "18 000 zł" (non-breaking spaces, Polish grouping). */
 export function formatPrice(value: number): string {
-  return `${value.toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions)} zł`;
+  return `${value.toLocaleString('pl-PL', { useGrouping: 'always' } as Intl.NumberFormatOptions)}\u00a0zł`;
 }
 
 /** Date → "16 października 2026". */

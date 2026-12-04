@@ -59,6 +59,10 @@ const project = ([lat, lon]: [number, number, Side?] | [number, number]) => ({
   y: +(C - (lat - center[0]) * KM_LAT * scale).toFixed(1),
 });
 
+const unplaced = obszar.filter((t) => t !== base && !COORDS[t]);
+if (unplaced.length > 0) {
+  console.warn(`[AreaMap] no coordinates for: ${unplaced.join(', ')}. Listed but not drawn; add them to COORDS.`);
+}
 const placed = obszar
   .filter((t) => t !== base && COORDS[t])
   .map((t) => ({ name: t, side: COORDS[t][2] ?? 'r', ...project(COORDS[t]) }))
@@ -72,7 +76,10 @@ const LABEL = {
   t: { dx: 0, dy: -9, anchor: 'middle' },
   b: { dx: 0, dy: 17, anchor: 'middle' },
 } as const;
-const label = `Mapa schematyczna: ${base} w środku, okrąg o promieniu ${promienKm} km, rzeka Wisła i miejscowości: ${obszar.join(', ')}.`;
+const towns = obszar.filter((t) => t !== base);
+const label = `Mapa schematyczna: ${base} w środku, okrąg o promieniu ${promienKm} km i rzeka Wisła${
+  towns.length > 0 ? `, miejscowości: ${towns.join(', ')}` : ''
+}.`;
 ---
 
 <div class="area">
@@ -102,9 +109,15 @@ const label = `Mapa schematyczna: ${base} w środku, okrąg o promieniu ${promie
     <p>
       {base} i miejscowości do <strong>{promienKm} km</strong> od miasta. Dojazd i oględziny w tym promieniu są w cenie.
     </p>
-    <ul class="area__list">
-      {obszar.map((t) => <li>{t}</li>)}
-    </ul>
+    {
+      obszar.length > 0 && (
+        <ul class="area__list">
+          {obszar.map((t) => (
+            <li>{t}</li>
+          ))}
+        </ul>
+      )
+    }
   </div>
 </div>
 

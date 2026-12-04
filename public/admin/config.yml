@@ -213,6 +213,31 @@ collections:
         file: src/content/strony/jak-zbudowana.md
         format: frontmatter
         fields: *strona_fields
+      - name: uslugi
+        label: Usługi (lista)
+        file: src/content/strony/uslugi.md
+        format: frontmatter
+        fields: *strona_fields
+      - name: realizacje
+        label: Realizacje (lista)
+        file: src/content/strony/realizacje.md
+        format: frontmatter
+        fields: *strona_fields
+      - name: opinie
+        label: Opinie (lista)
+        file: src/content/strony/opinie.md
+        format: frontmatter
+        fields: *strona_fields
+      - name: faq
+        label: Najczęstsze pytania (lista)
+        file: src/content/strony/faq.md
+        format: frontmatter
+        fields: *strona_fields
+      - name: poradnik
+        label: Poradnik (lista)
+        file: src/content/strony/poradnik.md
+        format: frontmatter
+        fields: *strona_fields
 
   - name: ustawienia
     label: Ustawienia firmy
@@ -248,6 +273,7 @@ collections:
             label: Miejscowości, w których pracujemy
             label_singular: miejscowość
             widget: list
+            min: 1
             field: { name: miejscowosc, label: Miejscowość, widget: string }
           - { name: promienKm, label: Zasięg działania (km), widget: number, value_type: int, min: 0 }
           - { name: rokZalozenia, label: Rok założenia firmy, widget: number, value_type: int, min: 1900 }

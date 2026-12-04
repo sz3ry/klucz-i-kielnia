@@ -26,7 +26,8 @@ const crumbs = [
   { name: 'Realizacje', path: '/realizacje/' },
   { name: title, path: `/realizacje/${project.id}/` },
 ];
-const description = seo?.description ?? `${title}. ${miejscowosc}, ${czasTrwaniaDni} dni roboczych.`;
+const days = `${czasTrwaniaDni} ${plural(czasTrwaniaDni, 'dzień roboczy', 'dni robocze', 'dni roboczych')}`;
+const description = seo?.description ?? `${title}. ${miejscowosc}, ${days}.`;
 ---
 
 <Base title={seo?.title ?? title} description={description} image={zdjecieGlowne} breadcrumbs={crumbs}>
@@ -43,7 +44,7 @@ const description = seo?.description ?? `${title}. ${miejscowosc}, ${czasTrwania
       </div>
       <div>
         <dt>Czas</dt>
-        <dd>{czasTrwaniaDni} {plural(czasTrwaniaDni, 'dzień roboczy', 'dni robocze', 'dni roboczych')}</dd>
+        <dd>{days}</dd>
       </div>
       {
         budzetOrientacyjny && (

@@ -5,7 +5,7 @@
 const escape = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const safeHref = (href: string) => (/^(https?:\/\/|\/|#|mailto:|tel:)/.test(href) ? href : undefined);
+const safeHref = (href: string) => (/^(https?:\/\/|\/(?!\/)|#|mailto:|tel:)/.test(href) ? href : undefined);
 
 function inline(text: string): string {
   return escape(text)

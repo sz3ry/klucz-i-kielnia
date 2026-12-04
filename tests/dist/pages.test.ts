@@ -182,3 +182,24 @@ describe('sitemap', () => {
     expect(xml).not.toContain('/kontakt/blad/');
   });
 });
+
+describe('listing page meta comes from strony singletons', () => {
+  const unescape = (s: string) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  for (const [id, route] of [
+    ['uslugi', '/uslugi/'],
+    ['realizacje', '/realizacje/'],
+    ['opinie', '/opinie/'],
+    ['faq', '/faq/'],
+    ['poradnik', '/poradnik/'],
+  ]) {
+    test(`${route} uses strony/${id}.md`, () => {
+      const fm = frontmatter(`src/content/strony/${id}.md`);
+      const html = read(route);
+      expect(unescape(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '')).toBe(fm.seo?.title ?? fm.title);
+      expect(unescape(html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '')).toBe(
+        fm.seo?.description ?? fm.lead,
+      );
+      expect(visibleText(html)).toContain(fm.lead);
+    });
+  }
+});

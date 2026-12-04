@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { z } from 'astro/zod';
 import { parse } from 'yaml';
 import {
@@ -62,6 +62,21 @@ describe('Sveltia config.yml', () => {
     }
     const cennik = strony.find((p: any) => p.name === 'cennik');
     expect(cennik.fields.map((f: any) => f.name)).toContain('pozycje');
+  });
+
+  test('every strony/*.md file has a panel entry and vice versa', () => {
+    const onDisk = readdirSync('src/content/strony')
+      .filter((f) => f.endsWith('.md'))
+      .map((f) => `src/content/strony/${f}`)
+      .sort();
+    const inPanel = collection('strony').files.map((f: any) => f.file).sort();
+    expect(inPanel).toEqual(onDisk);
+    for (const page of collection('strony').files) {
+      const seo = page.fields.find((f: any) => f.name === 'seo');
+      expect(seo?.collapsed, page.name).toBe(true);
+      const body = page.fields.find((f: any) => f.name === 'body');
+      expect(body?.editor_components, page.name).toEqual([]);
+    }
   });
 
   test('required flags match', () => {

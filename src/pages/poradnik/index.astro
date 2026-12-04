@@ -1,31 +1,28 @@
 ---
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { getCompany } from '../../lib/company';
-import { brandParts, formatDate, isoDate } from '../../lib/format';
+import { formatDate, isoDate } from '../../lib/format';
 
-const company = await getCompany();
+const page = await getEntry('strony', 'poradnik');
+if (!page) throw new Error('Missing src/content/strony/poradnik.md');
 const posts = (await getCollection('poradnik')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
 const crumbs = [
   { name: 'Strona główna', path: '/' },
-  { name: 'Poradnik', path: '/poradnik/' },
+  { name: page.data.title, path: '/poradnik/' },
 ];
 ---
 
 <Base
-  title={`Poradnik remontowy — ${brandParts(company.nazwa).name}`}
-  description="Ile kosztuje remont łazienki, jak przygotować mieszkanie do remontu, kiedy opłaca się pompa ciepła. Konkretne liczby z naszych kosztorysów."
+  title={page.data.seo?.title ?? page.data.title}
+  description={page.data.seo?.description ?? page.data.lead}
   breadcrumbs={crumbs}
 >
   <Breadcrumbs items={crumbs} />
-  <PageIntro
-    title="Poradnik"
-    lead="Odpowiedzi na pytania, które słyszymy na oględzinach. Z liczbami z naszych kosztorysów, nie z katalogów."
-  />
+  <PageIntro title={page.data.title} lead={page.data.lead} />
   <div class="container list">
     {
       posts.map((p) => (
