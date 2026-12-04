@@ -20,7 +20,7 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
       - name: Restore seed content
-        run: git checkout demo-seed -- src/content src/assets
+        run: git rm -r -q --ignore-unmatch src/content src/assets && git checkout demo-seed -- src/content src/assets
       - name: Commit and push if changed
         id: push
         run: |
