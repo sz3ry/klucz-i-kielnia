@@ -7,7 +7,7 @@
         "/uslugi/hydraulika/index.html",
         "/realizacje/instalacja-wodna-w-domu-w-zlotorii/index.html"
       ],
-      "numberOfRuns": 1,
+      "numberOfRuns": 3,
       "settings": { "chromeFlags": "--no-sandbox" }
     },
     "assert": {
