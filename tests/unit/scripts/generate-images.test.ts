@@ -1,10 +1,10 @@
 import { describe, expect, test } from 'bun:test';
+import sharp from 'sharp';
 import { toSlug } from '../../../src/lib/slug';
 import {
   buildRequest,
-  extensionFor,
   extractImage,
-  resolveOut,
+  toDeclaredFormat,
 } from '../../../scripts/generate-images';
 import { IMAGES, PORADNIK, REALIZACJE, STYLE, USLUGI } from '../../../scripts/image-prompts';
 
@@ -54,15 +54,16 @@ describe('buildRequest', () => {
   });
 });
 
-describe('output paths', () => {
-  test('extensionFor maps mime types', () => {
-    expect(extensionFor('image/png')).toBe('png');
-    expect(extensionFor('image/jpeg')).toBe('jpg');
-    expect(extensionFor('image/webp')).toBe('webp');
+describe('toDeclaredFormat', () => {
+  test('png response is written as jpeg to the declared out path', async () => {
+    const png = new Uint8Array(await sharp({ create: { width: 8, height: 8, channels: 3, background: '#808080' } }).png().toBuffer());
+    const out = await toDeclaredFormat(png, 'image/png', 'src/a/po.jpg');
+    expect(Array.from(out.slice(0, 3))).toEqual([0xff, 0xd8, 0xff]);
+    expect((await sharp(out).metadata()).format).toBe('jpeg');
   });
-  test('resolveOut swaps the extension to the real mime type', () => {
-    expect(resolveOut('src/a/po.jpg', 'image/png')).toBe('src/a/po.png');
-    expect(resolveOut('src/a/po.jpg', 'image/jpeg')).toBe('src/a/po.jpg');
+  test('matching mime is returned untouched', async () => {
+    const bytes = new Uint8Array([1, 2, 3]);
+    expect(await toDeclaredFormat(bytes, 'image/jpeg', 'a.jpg')).toBe(bytes);
   });
 });
 
@@ -81,6 +82,10 @@ describe('image prompts', () => {
     ]);
     expect(REALIZACJE).toHaveLength(7);
     expect(PORADNIK).toHaveLength(4);
+  });
+
+  test('has 39 images', () => {
+    expect(IMAGES.length).toBe(39);
   });
 
   test('every slug equals toSlug(title)', () => {

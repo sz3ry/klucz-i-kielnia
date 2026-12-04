@@ -6,7 +6,7 @@ export type ImageSpec = { out: string; prompt: string; aspect: Aspect };
 export const STYLE = [
   'Documentary reportage photograph, shot on a full-frame camera with a 35mm lens, natural daylight, honest unstaged look,',
   'slightly imperfect real-life framing, realistic textures and materials.',
-  'Setting: realistic Polish homes, either panel-block flats from the 1970s-1990s or detached family houses from the suburbs of Torun.',
+  'Setting: realistic Polish homes, either panel-block flats from the 1970s-1990s, detached family houses from the suburbs of Torun, or prewar brick tenement flats (kamienice) in central Torun and small towns nearby.',
   'Absolutely no text, no letters, no numbers, no logos, no signs, no watermarks anywhere in the image.',
   'Any people wear plain graphite-grey work clothes, are shown from a distance or from behind or with hands only, and no close-up of faces',
   '(the only exception is the explicitly requested portrait).',
@@ -22,7 +22,7 @@ export const USLUGI = [
   {
     slug: 'elektryka',
     prompt:
-      'Open apartment electrical distribution board with neatly labeled-free colour-coded wiring, a gloved hand in graphite sleeve holding a tester, panel-block hallway.',
+      'Open apartment electrical distribution board with neatly arranged colour-coded wiring, a gloved hand in graphite sleeve holding a tester, panel-block hallway.',
     aspect: '4:3',
   },
   {
