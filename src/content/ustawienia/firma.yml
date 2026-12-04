@@ -1,0 +1,27 @@
+nazwa: Klucz i Kielnia — remonty i instalacje
+haslo: Remont bez niespodzianek
+adres:
+  ulica: ul. Przykładowa 12
+  kod: 87-100
+  miasto: Toruń
+telefon: "+48 56 000 00 00"
+email: kontakt@klucz-i-kielnia.example
+nip: 000-000-00-00
+godziny:
+  - dni: Pon–Pt
+    od: "7:00"
+    do: "17:00"
+  - dni: Sob
+    od: "8:00"
+    do: "13:00"
+obszar:
+  - Toruń
+  - Lubicz
+  - Złotoria
+  - Obrowo
+  - Wielka Nieszawka
+  - Chełmża
+  - Ciechocinek
+  - Aleksandrów Kujawski
+promienKm: 40
+rokZalozenia: 2009
