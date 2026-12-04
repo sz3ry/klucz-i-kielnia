@@ -1,16 +1,20 @@
 ---
+// Placeholder homepage: Task 8 builds the real one on top of Base.astro.
+import Base from '../layouts/Base.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base
+  title="Klucz i Kielnia — remonty i instalacje w Toruniu"
+  description="Rodzinna firma remontowa z Torunia: hydraulika, elektryka, łazienki pod klucz, pompy ciepła. Cena i termin w umowie."
+>
+  <section class="container placeholder">
+    <h1>Remont bez niespodzianek</h1>
+    <p>Hydraulika, elektryka, łazienki pod klucz i pompy ciepła w Toruniu i okolicach do 40 km.</p>
+  </section>
+</Base>
+
+<style>
+  .placeholder {
+    padding-block: var(--space-8);
+  }
+</style>

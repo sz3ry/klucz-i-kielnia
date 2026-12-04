@@ -1,0 +1,198 @@
+---
+import Logo from './Logo.astro';
+import { companyFallback as company } from '../lib/company-fallback';
+
+const links = [
+  { href: '/uslugi/', label: 'Usługi' },
+  { href: '/realizacje/', label: 'Realizacje' },
+  { href: '/cennik/', label: 'Cennik' },
+  { href: '/opinie/', label: 'Opinie' },
+  { href: '/poradnik/', label: 'Poradnik' },
+  { href: '/kontakt/', label: 'Kontakt' },
+];
+const path = Astro.url.pathname;
+const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
+---
+
+<header class="site-header">
+  <div class="container site-header__bar">
+    <a class="site-header__home" href="/" aria-label={`${company.name} — strona główna`}>
+      <Logo />
+    </a>
+
+    <nav class="nav nav--wide" aria-label="Główna">
+      <ul>
+        {links.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <a class="call" href={company.phoneHref}>
+      <span class="call__label">Zadzwoń</span>
+      <span class="call__number">{company.phone}</span>
+    </a>
+
+    <!-- CSS-only mobile menu: <details> needs no JavaScript. -->
+    <details class="menu">
+      <summary class="menu__toggle">Menu</summary>
+      <nav class="nav nav--narrow" aria-label="Główna (mobilna)">
+        <ul>
+          {links.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--bg);
+    border-bottom: var(--border);
+  }
+  .site-header__bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    min-height: 4.5rem;
+    padding-block: var(--space-3);
+  }
+  .site-header__home {
+    margin-right: auto;
+    text-decoration: none;
+    color: inherit;
+  }
+  .nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: var(--weight-bold);
+  }
+  .nav a:hover,
+  .nav a[aria-current='page'] {
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  .call {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--on-accent);
+    text-decoration: none;
+    line-height: 1.2;
+  }
+  .call:hover {
+    background: var(--accent-text);
+  }
+  .call__label {
+    font-size: 0.75rem;
+    font-weight: var(--weight-regular);
+    letter-spacing: 0.04em;
+  }
+  .call__number {
+    font-weight: var(--weight-heavy);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* narrow: phone + Menu toggle, panel drops below the bar */
+  .nav--wide {
+    display: none;
+  }
+  .menu__toggle {
+    list-style: none;
+    cursor: pointer;
+    padding: var(--space-2) var(--space-3);
+    min-height: 2.75rem;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius);
+    font-weight: var(--weight-bold);
+  }
+  .menu__toggle::-webkit-details-marker {
+    display: none;
+  }
+  .menu__toggle::before {
+    content: '';
+    width: 1rem;
+    height: 0.75rem;
+    background: linear-gradient(currentColor 0 0) top / 100% 2px no-repeat,
+      linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+      linear-gradient(currentColor 0 0) bottom / 100% 2px no-repeat;
+  }
+  .menu[open] .menu__toggle {
+    background: var(--ink);
+    color: var(--dark-ink);
+  }
+  .nav--narrow {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    z-index: 5;
+    background: var(--dark-bg);
+    border-top: var(--notch-size) solid var(--accent);
+  }
+  .nav--narrow a {
+    display: block;
+    padding: var(--space-3) var(--gutter);
+    color: var(--dark-ink);
+    font-size: var(--text-lg);
+    border-bottom: 1px solid var(--dark-line);
+  }
+  .nav--narrow a:hover,
+  .nav--narrow a[aria-current='page'] {
+    color: var(--dark-accent);
+  }
+
+  /* narrow: call becomes a full-width tap-to-call row under logo + Menu */
+  .site-header__bar {
+    flex-wrap: wrap;
+  }
+  .call {
+    order: 10;
+    flex: 1 0 100%;
+    flex-direction: row;
+    justify-content: center;
+    align-items: baseline;
+    gap: var(--space-2);
+  }
+  @media (max-width: 26rem) {
+    .site-header__home :global(.logo__sub) {
+      display: none;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .nav--wide {
+      display: block;
+    }
+    .nav--wide ul {
+      display: flex;
+      gap: var(--space-5);
+    }
+    .menu {
+      display: none;
+    }
+    .site-header__bar {
+      flex-wrap: nowrap;
+    }
+    .call {
+      order: 0;
+      flex: none;
+      flex-direction: column;
+      gap: 0;
+    }
+  }
+</style>

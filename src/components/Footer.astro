@@ -1,0 +1,129 @@
+---
+import Logo from './Logo.astro';
+import { companyFallback as company } from '../lib/company-fallback';
+
+const links = [
+  { href: '/uslugi/', label: 'Usługi' },
+  { href: '/realizacje/', label: 'Realizacje' },
+  { href: '/cennik/', label: 'Cennik' },
+  { href: '/opinie/', label: 'Opinie' },
+  { href: '/poradnik/', label: 'Poradnik' },
+  { href: '/kontakt/', label: 'Kontakt' },
+];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <Logo tone="dark" />
+      <p>
+        Rodzinna firma z Torunia od {company.since} roku. Remont bez niespodzianek: cena i termin zapisane
+        w umowie, zdjęcia postępu prac codziennie.
+      </p>
+    </div>
+
+    <div>
+      <h2 class="site-footer__heading">Kontakt</h2>
+      <address>
+        {company.street}<br />
+        {company.postalCode} {company.city}<br />
+        <a href={company.phoneHref}>{company.phone}</a><br />
+        <a href={`mailto:${company.email}`}>{company.email}</a><br />
+        NIP {company.nip}
+      </address>
+      <p class="site-footer__area">Pracujemy: {company.area}</p>
+    </div>
+
+    <nav aria-label="Stopka">
+      <h2 class="site-footer__heading">Strona</h2>
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        <li><a href="/jak-zbudowana-jest-ta-strona/">Jak zbudowana jest ta strona</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="site-footer__demo">
+    <div class="container">
+      <p><strong>Firma fikcyjna — strona demonstracyjna.</strong> Dane kontaktowe są przykładowe. © {year}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    margin-top: var(--space-8);
+    padding-top: calc(var(--space-7) + var(--notch-size));
+    background: var(--dark-bg);
+    color: var(--dark-ink);
+  }
+  /* signature: the notched-trowel edge — square teeth along the top of the footer */
+  .site-footer::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--notch-size);
+    background: repeating-linear-gradient(
+      90deg,
+      var(--accent) 0 var(--notch-size),
+      transparent var(--notch-size) calc(2 * var(--notch-size))
+    );
+  }
+  .site-footer__grid {
+    display: grid;
+    gap: var(--space-6);
+    padding-bottom: var(--space-7);
+  }
+  .site-footer p {
+    color: var(--dark-ink-muted);
+  }
+  .site-footer__brand p {
+    margin-top: var(--space-4);
+    max-width: 34ch;
+  }
+  .site-footer__heading {
+    font-size: var(--text-base);
+    margin-bottom: var(--space-3);
+    color: var(--dark-ink);
+  }
+  .site-footer address {
+    font-style: normal;
+    color: var(--dark-ink-muted);
+  }
+  .site-footer a {
+    color: var(--dark-ink);
+  }
+  .site-footer a:hover {
+    color: var(--dark-accent);
+  }
+  .site-footer__area {
+    margin-top: var(--space-3);
+  }
+  .site-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .site-footer__demo {
+    border-top: 1px solid var(--dark-line);
+    padding-block: var(--space-4);
+  }
+  .site-footer__demo p {
+    margin: 0;
+    max-width: none;
+    font-size: var(--text-sm);
+  }
+  .site-footer__demo strong {
+    color: var(--dark-accent);
+  }
+
+  @media (min-width: 48rem) {
+    .site-footer__grid {
+      grid-template-columns: 1.4fr 1fr 1fr;
+    }
+  }
+</style>

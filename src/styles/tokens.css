@@ -1,0 +1,77 @@
+/*
+ * Klucz i Kielnia — design tokens. Components use only these variables.
+ *
+ * Colour: graphite dominates (text, header bar, footer); terracotta is the single, rare accent
+ * (logo blade, primary action, the notched-trowel edge). Background is a cool plaster grey, not cream.
+ * Contrast (WCAG): ink on plaster 14.1:1, muted on plaster 5.4:1, accent-text on plaster 5.9:1,
+ * white on accent 5.3:1, accent-on-dark on graphite 5.7:1, muted-on-dark on graphite 7.1:1.
+ *
+ * Type: Krona One (wide, single weight, nameplate feel) for headings; Archivo variable for text.
+ * Both self-hosted via the Astro Fonts API (see astro.config.mjs), latin + latin-ext.
+ */
+:root {
+  /* palette */
+  --color-graphite-950: #1f2326;
+  --color-graphite-800: #2a2e32;
+  --color-graphite-700: #3b4045;
+  --color-graphite-500: #5e6469;
+  --color-graphite-300: #a9aeb2;
+  --color-plaster-50: #f3f2ef;
+  --color-plaster-200: #d9d6d0;
+  --color-white: #ffffff;
+  --color-terra-300: #e0835c;
+  --color-terra-600: #b04e2a;
+  --color-terra-700: #9a4322;
+
+  /* roles */
+  --bg: var(--color-plaster-50);
+  --surface: var(--color-white);
+  --ink: var(--color-graphite-950);
+  --ink-muted: var(--color-graphite-500);
+  --line: var(--color-plaster-200);
+  --accent: var(--color-terra-600);
+  --accent-text: var(--color-terra-700);
+  --on-accent: var(--color-white);
+  --dark-bg: var(--color-graphite-950);
+  --dark-ink: var(--color-plaster-50);
+  --dark-ink-muted: var(--color-graphite-300);
+  --dark-accent: var(--color-terra-300);
+  --dark-line: var(--color-graphite-700);
+
+  /* type */
+  --font-display-stack: var(--font-display);
+  --font-body-stack: var(--font-body);
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-h3: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-h2: clamp(1.375rem, 1rem + 1.6vw, 2.25rem);
+  --text-h1: clamp(1.75rem, 1rem + 3.4vw, 3.75rem);
+  --leading-tight: 1.15;
+  --leading-body: 1.6;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-bold: 700;
+  --weight-heavy: 800;
+
+  /* space (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --content-max: 72rem;
+  --measure: 68ch;
+
+  /* form: sharp, workmanlike — small radius, no shadows */
+  --radius: 2px;
+  --border: 1px solid var(--line);
+  --focus-ring: 3px solid var(--accent);
+
+  /* signature: notched-trowel edge (square teeth) */
+  --notch-size: 0.75rem;
+}
