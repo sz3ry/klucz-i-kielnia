@@ -7,11 +7,11 @@ czasTrwaniaDni: 12
 budzetOrientacyjny: ok. 37 000 zł z materiałami
 zdjecieGlowne: glowne.jpg
 galeria:
-  - zdjecie: przed.jpg
+  - zdjecie: wanna.webp
     podpis: Przed remontem. Wanna żeliwna, płytki z 1986 roku, piony stalowe.
-  - zdjecie: po.jpg
+  - zdjecie: Sc9e79dc28eb74a1a8e2b4909c2d6d587w.jpg_960x960q75.jpg_.avif
     podpis: Po 12 dniach roboczych. Prysznic walk-in w miejscu wanny.
-  - zdjecie: detal.jpg
+  - zdjecie: new-trendy-velio-black-scianka-wolnostojaca-walk-in-120-cm-czarny-polmat-d-0145b.webp
     podpis: Narożnik prysznica. Fuga 2 mm, deszczownica w czarnym macie.
 wyrozniona: true
 seo:
