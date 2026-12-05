@@ -1,5 +1,5 @@
 // Schema.org builders returning plain objects. No astro:* imports so bun test can load this file.
-import type { Firma } from '../../content/schemas';
+import type { Firma } from '../content-schemas';
 import { isoDate } from '../format';
 
 const CONTEXT = 'https://schema.org';

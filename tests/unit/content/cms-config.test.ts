@@ -10,7 +10,7 @@ import {
   realizacjaSchema,
   stronySchema,
   uslugaSchema,
-} from '../../../src/content/schemas';
+} from '../../../src/lib/content-schemas';
 
 const config = parse(readFileSync('public/admin/config.yml', 'utf8'));
 const ctx = { image: () => z.string() };

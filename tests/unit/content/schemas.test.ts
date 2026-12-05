@@ -7,7 +7,7 @@ import {
   opiniaSchema,
   realizacjaSchema,
   uslugaSchema,
-} from '../../../src/content/schemas';
+} from '../../../src/lib/content-schemas';
 
 const ctx = { image: () => z.string(), reference: () => z.string() };
 const fx = (name: string) => readFileSync(new URL(`../fixtures/content/${name}`, import.meta.url), 'utf8');

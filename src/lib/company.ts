@@ -1,5 +1,5 @@
 import { getEntry } from 'astro:content';
-import type { Firma } from '../content/schemas';
+import type { Firma } from './content-schemas';
 
 /** Company singleton from src/content/ustawienia/firma.yml (edited in the CMS). */
 export async function getCompany(): Promise<Firma> {

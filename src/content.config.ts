@@ -8,7 +8,7 @@ import {
   realizacjaSchema,
   stronySchema,
   uslugaSchema,
-} from './content/schemas';
+} from './lib/content-schemas';
 
 const withRef = (ctx: { image: () => any }) => ({ ...ctx, reference });
 

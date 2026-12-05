@@ -1,7 +1,9 @@
 // Zod shapes for all content collections. No `astro:content` import here so `bun test` can load this
 // file directly; content.config.ts passes Astro's real `image` and `reference` helpers.
 //
-// Sveltia CMS (Task 5) writes these files and a test there compares config.yml fields with the keys below.
+// Kept outside src/content on purpose: the demo reset replaces that directory with the demo-seed tag.
+//
+// Sveltia CMS (Task 5) writes the content files and a test there compares config.yml fields with the keys below.
 //
 // Empty values: Sveltia may write `key: ''` or omit the key for an empty optional field. Optional
 // strings/numbers/references go through `blank()` so both mean "not set".
@@ -22,6 +24,18 @@ export type SchemaCtx = {
 const blank = <T extends ZodType>(schema: T) =>
   z.preprocess((v) => (v === '' || v === null ? undefined : v), schema.optional());
 
+/**
+ * An image the editor picked from the media library. A remote URL would pass Astro's image() but
+ * fail the build later (MissingImageDimension), so reject it here with a message the editor reads.
+ */
+const localImage = (ctx: SchemaCtx) =>
+  z
+    .string()
+    .refine((v) => !/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(v), {
+      message: 'Zdjęcie musi być plikiem wybranym z biblioteki mediów, nie linkiem do innej strony.',
+    })
+    .pipe(ctx.image());
+
 const ref = (ctx: SchemaCtx, collection: string): ZodType =>
   ctx.reference ? ctx.reference(collection) : z.string();
 
@@ -35,7 +49,7 @@ export const uslugaSchema = (ctx: SchemaCtx) =>
     lead: z.string().max(200),
     cenaOd: blank(z.coerce.number()),
     kolejnosc: z.coerce.number(),
-    zdjecie: blank(ctx.image()),
+    zdjecie: blank(localImage(ctx)),
     seo,
   });
 
@@ -47,9 +61,9 @@ export const realizacjaSchema = (ctx: SchemaCtx) =>
     usluga: ref(ctx, 'uslugi'),
     czasTrwaniaDni: z.coerce.number(),
     budzetOrientacyjny: blank(z.string()),
-    zdjecieGlowne: ctx.image(),
+    zdjecieGlowne: localImage(ctx),
     galeria: z
-      .array(z.object({ zdjecie: ctx.image(), podpis: blank(z.string()) }))
+      .array(z.object({ zdjecie: localImage(ctx), podpis: blank(z.string()) }))
       .default([]),
     wyrozniona: z.boolean().default(false),
     seo,
@@ -78,7 +92,7 @@ export const poradnikSchema = (ctx: SchemaCtx) =>
     title: z.string(),
     data: z.coerce.date(),
     lead: z.string(),
-    zdjecie: blank(ctx.image()),
+    zdjecie: blank(localImage(ctx)),
     seo,
   });
 
